@@ -1,0 +1,4134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burger House</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --orange: #ff8c00;
+        --orange-dark: #e07800;
+        --dark: #1a1a1a;
+        --dark2: #222;
+        --dark3: #2d2d2d;
+        --card: #1e1e1e;
+        --card2: #252525;
+        --text: #f0f0f0;
+        --text2: #aaa;
+        --green: #22c55e;
+        --red: #ef4444;
+        --radius: 12px;
+      }
+      body {
+        font-family: Nunito, sans-serif;
+        background: var(--dark);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .screen {
+        display: none;
+        min-height: 100vh;
+        position: relative;
+      }
+      .screen.active {
+        display: flex;
+        flex-direction: column;
+      }
+      nav {
+        background: #141414f2;
+        backdrop-filter: blur(10px);
+        padding: 14px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #333;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: var(--orange);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+      .logo-text {
+        font-family: Bebas Neue;
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+      .logo-sub {
+        font-size: 11px;
+        color: var(--text2);
+        letter-spacing: 2px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text2);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--orange);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .btn-order {
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-order:hover {
+        background: var(--orange-dark);
+      }
+      .cart-btn {
+        background: none;
+        border: none;
+        color: var(--text2);
+        cursor: pointer;
+        font-size: 22px;
+        position: relative;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: var(--orange);
+        color: #fff;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .user-btn {
+        background: none;
+        border: 1px solid #444;
+        color: var(--text2);
+        cursor: pointer;
+        font-size: 20px;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 24px;
+        cursor: pointer;
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: block;
+        }
+        nav {
+          padding: 12px 20px;
+        }
+        .logo-sub {
+          display: none;
+        }
+      }
+      .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 0 40px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url(https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80)
+          center/cover;
+        filter: brightness(0.3);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+      }
+      .hero-content h1 {
+        font-family: Bebas Neue;
+        font-size: clamp(48px, 8vw, 96px);
+        line-height: 0.95;
+        color: #fff;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+      .hero-content h1 span {
+        color: var(--orange);
+      }
+      .hero-content p {
+        color: #ffffffbf;
+        font-size: 18px;
+        margin: 20px 0 32px;
+        max-width: 450px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-primary:hover {
+        background: var(--orange-dark);
+        transform: translateY(-2px);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: #fff;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 14px 32px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+      .hero-img {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 50%;
+        max-width: 700px;
+        z-index: 1;
+      }
+      @media (max-width: 900px) {
+        .hero-img {
+          opacity: 0.2;
+          width: 100%;
+        }
+        .hero {
+          padding: 60px 20px;
+        }
+      }
+      .section {
+        padding: 60px 40px;
+      }
+      .section-title {
+        font-family: Bebas Neue;
+        font-size: 38px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .section-sub {
+        color: var(--text2);
+        font-size: 15px;
+        margin-bottom: 32px;
+      }
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 14px;
+      }
+      .cat-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.25s;
+        border: 2px solid transparent;
+      }
+      .cat-card:hover,
+      .cat-card.active {
+        border-color: var(--orange);
+        transform: translateY(-3px);
+      }
+      .cat-img {
+        width: 90px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+      .cat-name {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        .section {
+          padding: 40px 16px;
+        }
+      }
+      .search-bar {
+        display: flex;
+        align-items: center;
+        background: var(--card);
+        border-radius: 30px;
+        padding: 12px 20px;
+        gap: 10px;
+        max-width: 500px;
+        margin-bottom: 32px;
+        border: 1px solid #333;
+      }
+      .search-bar input {
+        background: none;
+        border: none;
+        outline: none;
+        color: var(--text);
+        font-size: 15px;
+        font-family: Nunito;
+        flex: 1;
+      }
+      .search-bar input::placeholder {
+        color: var(--text2);
+      }
+      .search-bar button {
+        background: var(--orange);
+        border: none;
+        padding: 6px 16px;
+        border-radius: 20px;
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .menu-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.25s;
+        border: 1px solid #333;
+      }
+      .menu-card:hover {
+        transform: translateY(-4px);
+        border-color: #555;
+      }
+      .menu-card-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+      .menu-card-body {
+        padding: 14px;
+      }
+      .menu-card-name {
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .menu-card-desc {
+        color: var(--text2);
+        font-size: 13px;
+        margin-bottom: 12px;
+        line-height: 1.4;
+      }
+      .menu-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .price {
+        color: var(--orange);
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .add-btn {
+        background: var(--orange);
+        border: none;
+        color: #fff;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .add-btn:hover {
+        background: var(--orange-dark);
+      }
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000000b3;
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--dark2);
+        border-radius: 16px;
+        width: 100%;
+        max-width: 480px;
+        overflow: hidden;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+      .modal-body {
+        padding: 24px;
+      }
+      .modal-name {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .modal-desc {
+        color: var(--text2);
+        margin: 8px 0 16px;
+        line-height: 1.5;
+      }
+      .toppings {
+        margin-bottom: 20px;
+      }
+      .toppings h4 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text2);
+      }
+      .topping-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #333;
+      }
+      .topping-item label {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .topping-price {
+        color: var(--orange);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      .qty-ctrl {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .qty-btn {
+        background: var(--card);
+        border: 1px solid #444;
+        color: var(--text);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .qty-val {
+        font-weight: 800;
+        font-size: 18px;
+        min-width: 24px;
+        text-align: center;
+      }
+      .btn-add-cart {
+        background: var(--orange);
+        border: none;
+        color: #fff;
+        padding: 12px 28px;
+        border-radius: 25px;
+        font-weight: 800;
+        font-size: 15px;
+        cursor: pointer;
+        flex: 1;
+        margin-left: 16px;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        color: var(--text2);
+        font-size: 24px;
+        cursor: pointer;
+        float: right;
+        margin-bottom: 8px;
+      }
+      .cart-sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 380px;
+        background: var(--dark2);
+        z-index: 300;
+        transform: translate(100%);
+        transition: transform 0.3s;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid #333;
+      }
+      .cart-sidebar.open {
+        transform: translate(0);
+      }
+      .cart-head {
+        padding: 20px 24px;
+        border-bottom: 1px solid #333;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cart-head h3 {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 24px;
+      }
+      .cart-item {
+        display: flex;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #2a2a2a;
+      }
+      .cart-item-img {
+        width: 60px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .cart-item-info {
+        flex: 1;
+      }
+      .cart-item-name {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .cart-item-price {
+        color: var(--orange);
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: 2px;
+      }
+      .cart-item-qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .qty-sm {
+        background: var(--card);
+        border: 1px solid #444;
+        color: var(--text);
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .cart-bottom {
+        padding: 20px 24px;
+        border-top: 1px solid #333;
+      }
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        font-size: 16px;
+      }
+      .cart-total span:last-child {
+        font-weight: 800;
+        color: var(--orange);
+        font-size: 18px;
+      }
+      .btn-checkout {
+        background: var(--orange);
+        border: none;
+        color: #fff;
+        width: 100%;
+        padding: 14px;
+        border-radius: 25px;
+        font-weight: 800;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text2);
+      }
+      .empty-cart-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 500px) {
+        .cart-sidebar {
+          width: 100%;
+        }
+      }
+      .auth-screen {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+      }
+      .auth-bg {
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .auth-bg:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #00000080;
+      }
+      .auth-form-side {
+        background: var(--dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+      }
+      .auth-box {
+        width: 100%;
+        max-width: 400px;
+      }
+      .auth-box h2 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .auth-box p {
+        color: var(--text2);
+        margin-bottom: 28px;
+        font-size: 14px;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text2);
+        margin-bottom: 6px;
+        display: block;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        background: var(--card);
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 12px 16px;
+        color: var(--text);
+        font-size: 15px;
+        font-family: Nunito;
+        outline: none;
+        transition: border 0.2s;
+      }
+      .form-group input:focus {
+        border-color: var(--orange);
+      }
+      .auth-link {
+        text-align: center;
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--text2);
+      }
+      .auth-link a {
+        color: var(--orange);
+        text-decoration: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      @media (max-width: 700px) {
+        .auth-screen {
+          grid-template-columns: 1fr;
+        }
+        .auth-bg {
+          display: none;
+        }
+      }
+      .otp-inputs {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin: 24px 0;
+      }
+      .otp-input {
+        width: 52px;
+        height: 56px;
+        background: var(--card);
+        border: 2px solid #333;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text);
+        outline: none;
+        transition: border 0.2s;
+        font-family: Nunito;
+      }
+      .otp-input:focus {
+        border-color: var(--orange);
+      }
+      .status-card {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      .status-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+      }
+      .status-icon.success {
+        background: #22c55e26;
+      }
+      .status-icon.error {
+        background: #ef444426;
+      }
+      .status-icon.orange {
+        background: #ff8c0026;
+      }
+      #splash {
+        background: var(--dark);
+        align-items: center;
+        justify-content: center;
+      }
+      .splash-logo {
+        width: 120px;
+        height: 120px;
+        background: var(--orange);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+        margin-bottom: 24px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        to {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .splash-title {
+        font-family: Bebas Neue;
+        font-size: 52px;
+        letter-spacing: 2px;
+      }
+      .splash-sub {
+        color: var(--text2);
+        font-size: 16px;
+        margin-top: 8px;
+      }
+      .splash-bar {
+        width: 200px;
+        height: 3px;
+        background: #333;
+        border-radius: 3px;
+        margin-top: 40px;
+        overflow: hidden;
+      }
+      .splash-progress {
+        height: 100%;
+        background: var(--orange);
+        border-radius: 3px;
+        animation: load 2s ease forwards;
+      }
+      @keyframes load {
+        0% {
+          width: 0%;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      .location-card {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      .loc-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+      .loc-icon.searching {
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .track-steps {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin: 24px 0;
+      }
+      .track-step {
+        flex: 1;
+        text-align: center;
+      }
+      .track-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #444;
+        margin: 0 auto 6px;
+        position: relative;
+      }
+      .track-dot.done {
+        background: var(--green);
+      }
+      .track-dot.active {
+        background: var(--orange);
+        box-shadow: 0 0 0 4px #ff8c0033;
+      }
+      .track-line {
+        flex: 1;
+        height: 2px;
+        background: #444;
+        margin-bottom: 22px;
+      }
+      .track-line.done {
+        background: var(--green);
+      }
+      .track-label {
+        font-size: 11px;
+        color: var(--text2);
+      }
+      .driver-card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      .driver-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .driver-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .driver-name {
+        font-weight: 700;
+      }
+      .driver-sub {
+        font-size: 12px;
+        color: var(--text2);
+      }
+      .cancel-btn {
+        background: #f44;
+        border: none;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .order-hist-item {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: border 0.2s;
+        border: 1px solid #333;
+      }
+      .order-hist-item:hover {
+        border-color: #555;
+      }
+      .order-hist-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .order-id {
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .order-badge {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 12px;
+      }
+      .badge-green {
+        background: #22c55e26;
+        color: var(--green);
+      }
+      .badge-red {
+        background: #ef444426;
+        color: var(--red);
+      }
+      .order-meta {
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 auto 12px;
+      }
+      .profile-name {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .profile-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .stat-box {
+        background: var(--card);
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--orange);
+      }
+      .stat-lbl {
+        font-size: 12px;
+        color: var(--text2);
+      }
+      .profile-menu {
+        list-style: none;
+      }
+      .profile-menu li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid #2a2a2a;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .profile-menu li:hover {
+        color: var(--orange);
+      }
+      .pmenu-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .pmenu-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--card2);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .pmenu-arrow {
+        color: var(--text2);
+        font-size: 18px;
+      }
+      .logout-text {
+        color: var(--red) !important;
+      }
+      .receipt {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 24px;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      .receipt-header {
+        text-align: center;
+        border-bottom: 1px dashed #444;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+      }
+      .receipt-order {
+        font-size: 13px;
+        color: var(--text2);
+        margin-bottom: 4px;
+      }
+      .receipt-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        padding: 6px 0;
+      }
+      .receipt-total {
+        border-top: 1px dashed #444;
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .receipt-total .receipt-row {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--orange);
+      }
+      .payment-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .pay-method {
+        background: var(--card);
+        border: 2px solid #333;
+        border-radius: 10px;
+        padding: 14px 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: border 0.2s;
+      }
+      .pay-method:hover,
+      .pay-method.selected {
+        border-color: var(--orange);
+      }
+      .pay-card-logo {
+        font-size: 24px;
+      }
+      .chat-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 0;
+        flex: 1;
+        overflow-y: auto;
+      }
+      .chat-msg {
+        max-width: 70%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .chat-msg.support {
+        background: var(--card2);
+        border-radius: 14px 14px 14px 0;
+      }
+      .chat-msg.user {
+        background: var(--orange);
+        color: #fff;
+        align-self: flex-end;
+        border-radius: 14px 14px 0;
+      }
+      .chat-input-row {
+        display: flex;
+        gap: 10px;
+        padding: 12px 0;
+        border-top: 1px solid #333;
+      }
+      .chat-input-row input {
+        flex: 1;
+        background: var(--card);
+        border: 1px solid #333;
+        border-radius: 25px;
+        padding: 10px 16px;
+        color: var(--text);
+        font-family: Nunito;
+        font-size: 14px;
+        outline: none;
+      }
+      .chat-send {
+        background: var(--orange);
+        border: none;
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .confirm-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000000b3;
+        z-index: 400;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .confirm-overlay.open {
+        display: flex;
+      }
+      .confirm-box {
+        background: var(--dark2);
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 360px;
+        width: 100%;
+        text-align: center;
+      }
+      .confirm-box h3 {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .confirm-box p {
+        color: var(--text2);
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .confirm-btns {
+        display: flex;
+        gap: 12px;
+      }
+      .btn-cancel {
+        flex: 1;
+        background: var(--card);
+        border: 1px solid #444;
+        color: var(--text);
+        padding: 12px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .btn-danger {
+        flex: 1;
+        background: var(--red);
+        border: none;
+        color: #fff;
+        padding: 12px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .btn-ok {
+        flex: 1;
+        background: var(--orange);
+        border: none;
+        color: #fff;
+        padding: 12px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .about-hero {
+        height: 300px;
+        background: url(https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80)
+          center/cover;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .about-hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #0009;
+      }
+      .about-hero h1 {
+        position: relative;
+        z-index: 1;
+        font-family: Bebas Neue;
+        font-size: 60px;
+        color: #fff;
+      }
+      .about-content {
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+        color: var(--text2);
+        font-size: 16px;
+      }
+      .about-content h3 {
+        color: var(--text);
+        font-size: 20px;
+        margin: 24px 0 8px;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      @media (max-width: 700px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .delivery-form {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 24px;
+        max-width: 500px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translate(-50%) translateY(100px);
+        background: var(--green);
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 14px;
+        z-index: 500;
+        transition: transform 0.3s;
+        pointer-events: none;
+      }
+      .toast.show {
+        transform: translate(-50%) translateY(0);
+      }
+      .toast.error {
+        background: var(--red);
+      }
+      .stars {
+        display: flex;
+        gap: 4px;
+        margin: 8px 0;
+      }
+      .star {
+        font-size: 28px;
+        cursor: pointer;
+        color: #444;
+        transition: color 0.15s;
+      }
+      .star.on,
+      .star:hover {
+        color: #fbbf24;
+      }
+      .page-header {
+        padding: 20px 40px 0;
+        font-family: Bebas Neue;
+        font-size: 32px;
+        letter-spacing: 1px;
+      }
+      .back-btn {
+        background: none;
+        border: none;
+        color: var(--text2);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 40px;
+      }
+      .back-btn:hover {
+        color: var(--orange);
+      }
+      .overlay-close {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+      }
+      .badge {
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .divider {
+        height: 1px;
+        background: #2a2a2a;
+        margin: 20px 0;
+      }
+      @media (max-width: 600px) {
+        .page-header {
+          padding: 12px 16px 0;
+        }
+        .back-btn {
+          padding: 10px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toast" id="toast"></div>
+
+    <div
+      class="screen active"
+      id="splash"
+      style="
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          inset: 0;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+          filter: brightness(0.25);
+          z-index: 0;
+        "
+      ></div>
+      <div
+        style="
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <div class="splash-logo">🍔</div>
+        <div class="splash-title">BURGER HOUSE</div>
+        <div class="splash-sub">Premium burgers, fast delivery</div>
+        <div class="splash-bar"><div class="splash-progress"></div></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="splashModal">
+      <div class="modal" style="max-width: 380px; text-align: center; padding: 0">
+        <div
+          style="
+            background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&quot;)
+              center/cover no-repeat;
+            height: 200px;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+            display: block;
+          "
+        >
+          <div
+            style="
+              position: absolute;
+              inset: 0;
+              background: rgba(0, 0, 0, 0.55);
+              border-radius: 16px 16px 0 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div style="text-align: center">
+              <div style="font-size: 48px; margin-bottom: 6px">🍔</div>
+              <div
+                style="
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 34px;
+                  color: #fff;
+                  letter-spacing: 2px;
+                "
+              >
+                BURGER HOUSE
+              </div>
+              <div style="color: rgba(255, 255, 255, 0.75); font-size: 13px; margin-top: 4px">
+                Big Juicy Burgers Made Fresh Daily
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 28px">
+          <h3 style="font-size: 20px; margin-bottom: 6px">Welcome!</h3>
+          <p style="color: var(--text2); font-size: 14px; margin-bottom: 24px">
+            Order fresh burgers delivered to your door
+          </p>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 12px"
+            onclick="closeSplashModal('loginScreen')"
+          >
+            Log In
+          </button>
+          <button
+            class="btn-secondary"
+            style="width: 100%; color: var(--text2); border-color: #444"
+            onclick="closeSplashModal('signupScreen')"
+          >
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="loginScreen">
+      <div class="auth-screen">
+        <div
+          class="auth-bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80&quot;);
+          "
+        ></div>
+        <div class="auth-form-side">
+          <div class="auth-box">
+            <div class="logo" style="margin-bottom: 24px">
+              <div class="logo-icon">🍔</div>
+              <div>
+                <div class="logo-text">BURGER HOUSE</div>
+                <div class="logo-sub">PREMIUM BURGERS</div>
+              </div>
+            </div>
+            <h2>Login</h2>
+            <p>Welcome back! Sign in to your account</p>
+            <div class="form-group">
+              <label>Email Address</label
+              ><input type="email" id="loginEmail" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Password</label
+              ><input type="password" id="loginPassword" placeholder="••••••••" />
+            </div>
+            <button class="btn-primary" style="width: 100%; margin-top: 8px" onclick="doLogin()">
+              Login
+            </button>
+            <div class="auth-link">
+              Don't have an account? <a onclick="goTo('signupScreen')">Sign Up</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="signupScreen">
+      <div class="auth-screen">
+        <div
+          class="auth-bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=900&q=80&quot;);
+          "
+        ></div>
+        <div class="auth-form-side">
+          <div class="auth-box">
+            <div class="logo" style="margin-bottom: 24px">
+              <div class="logo-icon">🍔</div>
+              <div><div class="logo-text">BURGER HOUSE</div></div>
+            </div>
+            <h2>Create Account</h2>
+            <p>Join us for fresh burgers delivered fast</p>
+            <div class="form-group">
+              <label>Full Name</label><input type="text" id="signupName" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label
+              ><input type="email" id="signupEmail" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Password</label
+              ><input type="password" id="signupPassword" placeholder="••••••••" />
+            </div>
+            <button class="btn-primary" style="width: 100%; margin-top: 8px" onclick="doSignup()">
+              Create Account
+            </button>
+            <div class="auth-link">
+              Already have an account? <a onclick="goTo('loginScreen')">Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="otpScreen">
+      <div class="auth-screen">
+        <div
+          class="auth-bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=900&q=80&quot;);
+          "
+        ></div>
+        <div class="auth-form-side">
+          <div class="auth-box">
+            <h2>Verify Identity</h2>
+            <p id="otpDesc">Enter the 4-digit code sent to your email</p>
+            <div class="otp-inputs">
+              <input class="otp-input" maxlength="1" oninput="otpMove(this, 1)" />
+              <input class="otp-input" maxlength="1" oninput="otpMove(this, 2)" />
+              <input class="otp-input" maxlength="1" oninput="otpMove(this, 3)" />
+              <input class="otp-input" maxlength="1" oninput="otpMove(this, 4)" />
+            </div>
+            <p
+              style="text-align: center; color: var(--text2); font-size: 13px; margin-bottom: 20px"
+            >
+              Resend Code (0:30)
+            </p>
+            <button class="btn-primary" style="width: 100%" onclick="doOTP()">
+              Verify & Continue
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="checkEmailScreen">
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div style="font-size: 56px; margin-bottom: 16px">📧</div>
+          <h2 style="margin-bottom: 8px">Check Your Inbox</h2>
+          <p style="color: var(--text2); margin-bottom: 24px; font-size: 14px">
+            We've sent a login link to your email
+          </p>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 10px"
+            onclick="goTo('otpScreen')"
+          >
+            Open Email App
+          </button>
+          <button
+            class="btn-secondary"
+            style="width: 100%; color: var(--text2); border-color: #555"
+            onclick="goTo('loginScreen')"
+          >
+            Don't got it? Resend
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="emailVerifiedScreen">
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div class="status-icon orange" style="margin-bottom: 16px">
+            <span style="font-size: 40px">⭐</span>
+          </div>
+          <h2>Email Verified!</h2>
+          <p style="color: var(--text2); margin: 10px 0 20px; font-size: 14px">
+            Your account is ready. Let's find your nearest Burger House kitchen!
+          </p>
+          <p style="color: var(--orange); font-size: 13px; animation: pulse 1s infinite">
+            Redirecting to Location Setup...
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="locationScreen">
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 380px;
+          "
+        >
+          <div style="font-size: 48px; margin-bottom: 16px">📍</div>
+          <h2>Enable Location</h2>
+          <p style="color: var(--text2); margin: 10px 0 24px; font-size: 14px">
+            Find the nearest Burger House kitchens and get faster delivery
+          </p>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 10px"
+            onclick="doLocation()"
+          >
+            Use Current Location
+          </button>
+          <button
+            class="btn-secondary"
+            style="width: 100%; color: var(--text2); border-color: #555"
+            onclick="goTo('homeScreen')"
+          >
+            Enter Address Manually
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="findingKitchenScreen">
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div id="findingIcon" style="font-size: 56px; margin-bottom: 16px; display: inline-block">
+            🔍
+          </div>
+          <h3 id="findingText">Finding your kitchen...</h3>
+          <p id="findingSubtext" style="color: var(--text2); font-size: 13px; margin-top: 8px">
+            Locating the nearest Burger House
+          </p>
+          <div
+            style="
+              background: #333;
+              border-radius: 4px;
+              height: 4px;
+              margin-top: 24px;
+              overflow: hidden;
+            "
+          >
+            <div
+              id="findingBar"
+              style="
+                height: 100%;
+                background: var(--orange);
+                border-radius: 4px;
+                width: 0%;
+                transition: width 0.3s;
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="preparingScreen">
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--orange);
+        "
+      >
+        <div style="text-align: center">
+          <h2
+            style="
+              font-family: &quot;Bebas Neue&quot;;
+              font-size: 48px;
+              color: #fff;
+              letter-spacing: 2px;
+            "
+          >
+            PREPARING YOUR
+          </h2>
+          <h1
+            style="
+              font-family: &quot;Bebas Neue&quot;;
+              font-size: 72px;
+              color: #fff;
+              letter-spacing: 2px;
+            "
+          >
+            EXPERIENCE
+          </h1>
+          <div
+            style="
+              width: 120px;
+              height: 3px;
+              background: rgba(255, 255, 255, 0.4);
+              border-radius: 3px;
+              margin: 20px auto 0;
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                height: 100%;
+                background: #fff;
+                width: 0%;
+                animation: load 2s ease forwards;
+                border-radius: 3px;
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="homeScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div>
+            <div class="logo-text">BURGER HOUSE</div>
+            <div class="logo-sub">ORDER FRESH</div>
+          </div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              class="active"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('aboutScreen');
+                return false;
+              "
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('contactScreen');
+                return false;
+              "
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()" title="Cart">
+            🛒<span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <button class="btn-order" onclick="goTo('menuScreen')">Order Now</button>
+          <button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+          <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <h1>Order Fresh<br />Burgers<br /><span>Delivered</span><br />To Your Door</h1>
+          <p>
+            Juicy burgers, crispy fries, and fast delivery. Order from the best burger kitchen in
+            town.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="goTo('menuScreen')">View Menu</button>
+            <button class="btn-secondary" onclick="goTo('menuScreen')">Order Now</button>
+          </div>
+        </div>
+        <img
+          class="hero-img"
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=80"
+          alt="Burger"
+        />
+      </div>
+
+      <div class="section">
+        <div class="section-title">What are you Craving?</div>
+        <div class="search-bar">
+          <span>🔍</span>
+          <input
+            type="text"
+            id="homeSearch"
+            placeholder="Search for burgers, fries, drinks..."
+            oninput="liveSearch(this.value)"
+          />
+          <button onclick="doSearch()">Search</button>
+        </div>
+        <div class="cat-grid">
+          <div class="cat-card active" onclick="filterCat('all', this)">
+            <img
+              class="cat-img"
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&q=80"
+              alt="Burgers"
+            />
+            <div class="cat-name">Burgers</div>
+          </div>
+          <div class="cat-card" onclick="filterCat('fries', this)">
+            <img
+              class="cat-img"
+              src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&q=80"
+              alt="Fries"
+            />
+            <div class="cat-name">Fries</div>
+          </div>
+          <div class="cat-card" onclick="filterCat('drinks', this)">
+            <img
+              class="cat-img"
+              src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=300&q=80"
+              alt="Drinks"
+            />
+            <div class="cat-name">Drinks</div>
+          </div>
+          <div class="cat-card" onclick="filterCat('combos', this)">
+            <img
+              class="cat-img"
+              src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=300&q=80"
+              alt="Combos"
+            />
+            <div class="cat-name">Combos</div>
+          </div>
+          <div class="cat-card" onclick="filterCat('varieties', this)">
+            <img
+              class="cat-img"
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=300&q=80"
+              alt="Varieties"
+            />
+            <div class="cat-name">Varieties</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: 0" id="trendingSection">
+        <div class="section-title">What's Trending</div>
+        <div class="section-sub">Our most popular items right now</div>
+        <div class="menu-grid" id="homeMenuGrid"></div>
+      </div>
+    </div>
+
+    <div class="screen" id="menuScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('aboutScreen');
+                return false;
+              "
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('contactScreen');
+                return false;
+              "
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge2">0</span>
+          </button>
+          <button class="btn-order" onclick="goTo('homeScreen')">Home</button>
+          <button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div class="section">
+        <div class="section-title">Our Menu</div>
+        <div class="search-bar">
+          <span>🔍</span>
+          <input
+            type="text"
+            id="menuSearch"
+            placeholder="Search menu..."
+            oninput="liveSearch(this.value, 'menuGrid')"
+          />
+          <button onclick="doSearch('menuGrid')">Search</button>
+        </div>
+        <div
+          style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px"
+          id="menuCatBtns"
+        >
+          <button
+            class="badge"
+            style="
+              padding: 8px 16px;
+              background: var(--orange);
+              color: #fff;
+              border: none;
+              border-radius: 20px;
+              font-weight: 700;
+              cursor: pointer;
+              font-family: &quot;Nunito&quot;;
+            "
+            onclick="filterMenuCat('all', this)"
+          >
+            All
+          </button>
+          <button
+            class="badge"
+            style="
+              padding: 8px 16px;
+              background: var(--card);
+              color: var(--text2);
+              border: 1px solid #333;
+              border-radius: 20px;
+              font-weight: 700;
+              cursor: pointer;
+              font-family: &quot;Nunito&quot;;
+            "
+            onclick="filterMenuCat('burgers', this)"
+          >
+            Burgers
+          </button>
+          <button
+            class="badge"
+            style="
+              padding: 8px 16px;
+              background: var(--card);
+              color: var(--text2);
+              border: 1px solid #333;
+              border-radius: 20px;
+              font-weight: 700;
+              cursor: pointer;
+              font-family: &quot;Nunito&quot;;
+            "
+            onclick="filterMenuCat('fries', this)"
+          >
+            Fries
+          </button>
+          <button
+            class="badge"
+            style="
+              padding: 8px 16px;
+              background: var(--card);
+              color: var(--text2);
+              border: 1px solid #333;
+              border-radius: 20px;
+              font-weight: 700;
+              cursor: pointer;
+              font-family: &quot;Nunito&quot;;
+            "
+            onclick="filterMenuCat('drinks', this)"
+          >
+            Drinks
+          </button>
+          <button
+            class="badge"
+            style="
+              padding: 8px 16px;
+              background: var(--card);
+              color: var(--text2);
+              border: 1px solid #333;
+              border-radius: 20px;
+              font-weight: 700;
+              cursor: pointer;
+              font-family: &quot;Nunito&quot;;
+            "
+            onclick="filterMenuCat('combos', this)"
+          >
+            Combos
+          </button>
+          <button
+            class="badge"
+            style="
+              padding: 8px 16px;
+              background: var(--card);
+              color: var(--text2);
+              border: 1px solid #333;
+              border-radius: 20px;
+              font-weight: 700;
+              cursor: pointer;
+              font-family: &quot;Nunito&quot;;
+            "
+            onclick="filterMenuCat('varieties', this)"
+          >
+            Varieties
+          </button>
+        </div>
+        <div
+          style="
+            text-align: center;
+            color: var(--orange);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+          "
+          id="menuPlaceOrderBtn"
+          style="display: none"
+        >
+          <button class="btn-primary" onclick="toggleCart()" style="margin-bottom: 16px">
+            🛒 Place Order Now
+          </button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </div>
+
+    <div class="screen" id="aboutScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+          <li><a href="#" class="active">About</a></li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('contactScreen');
+                return false;
+              "
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge3">0</span>
+          </button>
+          <button class="btn-order" onclick="goTo('menuScreen')">Order Now</button>
+          <button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div class="about-hero"><h1>ABOUT US</h1></div>
+      <div class="section">
+        <div class="about-content">
+          <h3>What's Trending</h3>
+          <div class="menu-grid" style="margin-bottom: 32px" id="aboutTrending"></div>
+          <h3>About us</h3>
+          <p>
+            Starting from a small kitchen, our mission has always been to bring you the best
+            ingredients and the boldest flavors. Every burger is made to order, ensuring you get
+            that perfect bite every single time.
+          </p>
+          <h3>From our family to yours</h3>
+          <p>
+            We started with a simple goal: to serve the neighborhood a burger that actually tastes
+            like home. By sourcing local ingredients and staying true to our secret recipes, we've
+            turned a small-town passion into your favorite local burger spot. Welcome to the House.
+          </p>
+          <h3>From us</h3>
+          <p>Sign up today and get 20% off your first order.</p>
+          <button class="btn-primary" style="margin-top: 16px" onclick="goTo('signupScreen')">
+            Sign Up Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="contactScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('aboutScreen');
+                return false;
+              "
+              >About</a
+            >
+          </li>
+          <li><a href="#" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge4">0</span>
+          </button>
+          <button class="btn-order" onclick="goTo('menuScreen')">Order Now</button>
+          <button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div class="section">
+        <div class="section-title">Customer Support</div>
+        <div class="contact-grid">
+          <div
+            style="
+              background: url(&quot;https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&q=80&quot;)
+                center/cover;
+              border-radius: 16px;
+              min-height: 300px;
+            "
+          ></div>
+          <div style="display: flex; flex-direction: column">
+            <div
+              class="chat-messages"
+              id="chatMessages"
+              style="
+                max-height: 350px;
+                overflow-y: auto;
+                background: var(--card);
+                border-radius: 12px;
+                padding: 16px;
+                margin-bottom: 12px;
+              "
+            >
+              <div class="chat-msg support">Hello! How can we help with your order today?</div>
+            </div>
+            <div class="chat-input-row">
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Type a message..."
+                onkeydown="if (event.key === 'Enter') sendChat();"
+              />
+              <button class="chat-send" onclick="sendChat()">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-head">
+        <h3>My Order</h3>
+        <button
+          onclick="toggleCart()"
+          style="
+            background: none;
+            border: none;
+            color: var(--text2);
+            font-size: 22px;
+            cursor: pointer;
+          "
+        >
+          ✕
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-bottom" id="cartBottom" style="display: none">
+        <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="cart-total" style="font-size: 13px; color: var(--text2); margin-bottom: 4px">
+          <span>Delivery Fee</span><span>$2.00</span>
+        </div>
+        <div class="cart-total">
+          <span style="font-weight: 800">Total</span
+          ><span id="cartTotalPrice" style="font-size: 20px">$0.00</span>
+        </div>
+        <button class="btn-checkout" onclick="goToDelivery()">Go to Payment</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="itemModal">
+      <div class="modal">
+        <img id="modalImg" src="" alt="" class="modal-img" />
+        <div class="modal-body">
+          <button class="modal-close" onclick="closeModal()">✕</button>
+          <div id="modalName" class="modal-name"></div>
+          <div id="modalDesc" class="modal-desc"></div>
+          <div class="toppings">
+            <h4>Add Extra Toppings</h4>
+            <div class="topping-item">
+              <label
+                ><input type="checkbox" class="topping-cb" value="1.50" /> Extra Crispy Bacon</label
+              >
+              <span class="topping-price">+$1.50</span>
+            </div>
+            <div class="topping-item">
+              <label
+                ><input type="checkbox" class="topping-cb" value="1.40" /> Caramelized Onions</label
+              >
+              <span class="topping-price">+$1.40</span>
+            </div>
+            <div class="topping-item">
+              <label><input type="checkbox" class="topping-cb" value="0.80" /> Extra Cheese</label>
+              <span class="topping-price">+$0.80</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span class="qty-val" id="modalQty">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart()">
+              Add to Cart — $<span id="modalTotal">0.00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="deliveryScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge5">0</span>
+          </button>
+        </div>
+      </nav>
+      <div class="section">
+        <button class="back-btn" style="padding: 0; margin-bottom: 20px" onclick="toggleCart()">
+          ← Back to Cart
+        </button>
+        <div class="section-title">Delivery Details</div>
+        <div class="delivery-form">
+          <div class="form-group">
+            <label>Your Name</label
+            ><input type="text" id="delName" placeholder="John Doe" value="Stephen" />
+          </div>
+          <div class="form-group">
+            <label>Full Address</label
+            ><input
+              type="text"
+              id="delAddress"
+              placeholder="123 Burger Lane, Foodie City"
+              value="123 Burger Lane, Foodie City"
+            />
+          </div>
+          <div class="form-group">
+            <label>Apartment / Suite / Floor</label
+            ><input type="text" id="delApt" placeholder="Apt 4B" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label
+              ><input type="text" id="delCity" placeholder="Lagos" value="Lagos" />
+            </div>
+            <div class="form-group">
+              <label>Postal Code</label><input type="text" id="delZip" placeholder="10001" />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-top: 8px"
+            onclick="goTo('confirmDeliveryScreen')"
+          >
+            Set Delivery Location
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="confirmDeliveryScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right"></div>
+      </nav>
+      <div class="section">
+        <button
+          class="back-btn"
+          style="padding: 0; margin-bottom: 20px"
+          onclick="goTo('deliveryScreen')"
+        >
+          ← Back
+        </button>
+        <div class="section-title">Confirm Delivery Spot</div>
+        <div
+          style="
+            background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80&quot;)
+              center/cover;
+            height: 260px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.7);
+              border-radius: 12px;
+              padding: 20px 28px;
+              text-align: center;
+            "
+          >
+            <div style="font-size: 36px; margin-bottom: 8px">📍</div>
+            <div style="font-weight: 700" id="confirmAddressText">123 Burger Lane, Foodie City</div>
+          </div>
+        </div>
+        <div style="background: var(--card); border-radius: 12px; padding: 20px; max-width: 500px">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+            <span style="font-size: 20px">📍</span>
+            <span id="confirmAddressText2" style="font-weight: 600"
+              >123 Burger Lane, Foodie City</span
+            >
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 20px;
+            "
+          >
+            <span style="font-size: 14px; color: var(--text2)">Notify me when burger is close</span>
+            <label style="position: relative; display: inline-block; width: 46px; height: 24px">
+              <input
+                type="checkbox"
+                checked
+                id="notifyToggle"
+                style="opacity: 0; width: 0; height: 0"
+              />
+              <span
+                style="
+                  position: absolute;
+                  inset: 0;
+                  background: var(--orange);
+                  border-radius: 12px;
+                  cursor: pointer;
+                "
+              ></span>
+            </label>
+          </div>
+          <button class="btn-primary" style="width: 100%" onclick="goTo('paymentMethodScreen')">
+            Confirm & Pay Now
+          </button>
+          <div style="text-align: center; margin-top: 10px">
+            <a
+              style="color: var(--text2); font-size: 13px; cursor: pointer"
+              onclick="goTo('deliveryScreen')"
+              >Change Address</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="paymentMethodScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right"></div>
+      </nav>
+      <div class="section">
+        <button
+          class="back-btn"
+          style="padding: 0; margin-bottom: 20px"
+          onclick="goTo('confirmDeliveryScreen')"
+        >
+          ← Back
+        </button>
+        <div
+          style="
+            background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80&quot;)
+              center/cover;
+            height: 200px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+          "
+        ></div>
+        <div class="section-title">Payment Methods</div>
+        <div style="max-width: 480px">
+          <div class="payment-methods">
+            <div class="pay-method selected" onclick="selectPay(this)">
+              <span class="pay-card-logo">💳</span>
+              <div>
+                <div style="font-weight: 700">Visa ending 4242</div>
+                <div style="font-size: 12px; color: var(--text2)">Expires 12/26</div>
+              </div>
+            </div>
+            <div class="pay-method" onclick="selectPay(this)">
+              <span class="pay-card-logo">🏦</span>
+              <div>
+                <div style="font-weight: 700">Bank Transfer</div>
+                <div style="font-size: 12px; color: var(--text2)">Direct debit</div>
+              </div>
+            </div>
+          </div>
+          <button
+            class="btn-secondary"
+            style="
+              width: 100%;
+              margin-bottom: 20px;
+              color: var(--orange);
+              border-color: var(--orange);
+            "
+            onclick="showToast('Add card feature coming soon!')"
+          >
+            + Add New Card
+          </button>
+          <div
+            style="background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 8px;
+                font-size: 14px;
+              "
+            >
+              <span style="color: var(--text2)">Subtotal</span><span id="paySubtotal">$0.00</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 8px;
+                font-size: 14px;
+              "
+            >
+              <span style="color: var(--text2)">Delivery</span><span>$2.00</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 18px;
+                font-weight: 800;
+                color: var(--orange);
+              "
+            >
+              <span>Total</span><span id="payTotal">$0.00</span>
+            </div>
+          </div>
+          <button class="btn-primary" style="width: 100%" onclick="doPayment()">Pay Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="confirmPaymentScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right"></div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <h3>Confirm Payment</h3>
+          <p style="color: var(--text2); margin: 8px 0 20px; font-size: 14px">
+            You are about to be debited
+          </p>
+          <div
+            style="font-size: 40px; font-weight: 800; color: var(--orange); margin-bottom: 24px"
+            id="confirmPayAmount"
+          >
+            $0.00
+          </div>
+          <div style="display: flex; gap: 12px">
+            <button class="btn-cancel" onclick="goTo('paymentMethodScreen')">Cancel</button>
+            <button class="btn-ok" onclick="doFinalPayment()">Pay Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="paymentSuccessScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right"></div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div class="status-icon success" style="margin-bottom: 16px">
+            <span style="color: var(--green); font-size: 36px">✓</span>
+          </div>
+          <h2>Payment Successful!</h2>
+          <p style="color: var(--text2); margin: 8px 0 20px; font-size: 14px">
+            Your order is being prepared and will be delivered shortly
+          </p>
+          <div
+            style="
+              background: var(--card);
+              border-radius: 10px;
+              padding: 14px;
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 20px;
+            "
+          >
+            <span style="font-size: 13px; color: var(--text2)" id="paySuccessOrderId"
+              >#BH-99210</span
+            >
+            <span style="font-weight: 700; color: var(--orange)" id="paySuccessAmount">$24.50</span>
+          </div>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 10px"
+            onclick="goTo('trackOrderScreen')"
+          >
+            Track My Burger
+          </button>
+          <button
+            class="btn-secondary"
+            style="width: 100%; color: var(--text2); border-color: #555"
+            onclick="goTo('homeScreen')"
+          >
+            Back to Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="paymentDeclinedScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right"></div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div class="status-icon error" style="margin-bottom: 16px">
+            <span style="color: var(--red); font-size: 36px">✗</span>
+          </div>
+          <h2>Payment Declined</h2>
+          <p style="color: var(--text2); margin: 8px 0 20px; font-size: 14px">
+            Something went wrong with your card. Please retry or use a different card.
+          </p>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 10px"
+            onclick="goTo('paymentMethodScreen')"
+          >
+            Try Another Card
+          </button>
+          <button
+            class="btn-secondary"
+            style="width: 100%; color: var(--text2); border-color: #555"
+            onclick="goTo('homeScreen')"
+          >
+            Cancel Payment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="orderSuccessScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge6">0</span></button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div class="status-icon success" style="margin-bottom: 16px">
+            <span style="color: var(--green); font-size: 36px">✓</span>
+          </div>
+          <h2>Order Successful!</h2>
+          <p style="color: var(--text2); margin: 8px 0 20px; font-size: 14px">
+            Your burger is being prepared and will be delivered shortly
+          </p>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 10px"
+            onclick="goTo('deliverySpotScreen')"
+          >
+            Delivery Spot
+          </button>
+          <button
+            class="btn-secondary"
+            style="width: 100%; color: var(--text2); border-color: #555"
+            onclick="goTo('paymentMethodScreen')"
+          >
+            Pay Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="deliverySpotScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge7">0</span></button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 360px;
+            width: 100%;
+          "
+        >
+          <h3 style="margin-bottom: 16px">Confirm Delivery Spot</h3>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 16px;
+              background: var(--card);
+              padding: 12px;
+              border-radius: 10px;
+            "
+          >
+            <span>📍</span><span style="font-size: 14px">123 Burger Lane, Foodie City</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 20px;
+              font-size: 14px;
+            "
+          >
+            <span style="color: var(--text2)">Notify me when burger is close</span>
+            <label style="position: relative; display: inline-block; width: 46px; height: 24px">
+              <input type="checkbox" checked style="opacity: 0; width: 0; height: 0" />
+              <span
+                style="
+                  position: absolute;
+                  inset: 0;
+                  background: var(--orange);
+                  border-radius: 12px;
+                  cursor: pointer;
+                "
+              ></span>
+            </label>
+          </div>
+          <button class="btn-primary" style="width: 100%" onclick="goTo('trackOrderScreen')">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="trackOrderScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge8">0</span></button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 400px;
+            width: 100%;
+          "
+        >
+          <h3 style="margin-bottom: 4px">Tracking Order</h3>
+          <p style="color: var(--text2); font-size: 13px; margin-bottom: 20px">
+            Arriving in 18–25 mins...
+          </p>
+          <div class="track-steps">
+            <div class="track-step">
+              <div class="track-dot done"></div>
+              <div class="track-label">Ordered</div>
+            </div>
+            <div class="track-line done"></div>
+            <div class="track-step">
+              <div class="track-dot done"></div>
+              <div class="track-label">Preparing</div>
+            </div>
+            <div class="track-line done"></div>
+            <div class="track-step">
+              <div class="track-dot active"></div>
+              <div class="track-label">On the way</div>
+            </div>
+            <div class="track-line"></div>
+            <div class="track-step">
+              <div class="track-dot"></div>
+              <div class="track-label">Delivered</div>
+            </div>
+          </div>
+          <div class="driver-card">
+            <div class="driver-info">
+              <div class="driver-avatar">M</div>
+              <div>
+                <div class="driver-name">Musa Driver</div>
+                <div class="driver-sub">Toyota Corolla · EN 234</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button
+                style="
+                  background: var(--green);
+                  border: none;
+                  color: #fff;
+                  width: 36px;
+                  height: 36px;
+                  border-radius: 50%;
+                  font-size: 16px;
+                  cursor: pointer;
+                "
+                onclick="showToast('Calling driver...')"
+              >
+                📞
+              </button>
+              <button class="cancel-btn" onclick="showCancelOrder()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="confirm-overlay" id="cancelOrderOverlay">
+      <div class="confirm-box">
+        <h3>Cancel Order?</h3>
+        <p>It takes us 2-3 days to process. This might incur fees.</p>
+        <div class="confirm-btns">
+          <button class="btn-cancel" onclick="closeCancelOrder()">Keep Order</button>
+          <button class="btn-danger" onclick="doCancelOrder()">Cancel It</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="orderCancelledScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div class="status-icon error" style="margin-bottom: 16px">
+            <span style="color: var(--red); font-size: 36px">✗</span>
+          </div>
+          <h2>Order Cancelled</h2>
+          <p style="color: var(--text2); margin: 8px 0 20px; font-size: 14px">
+            Your order has been successfully cancelled. Your refund will be processed in 2–3 days.
+          </p>
+          <button class="btn-primary" style="width: 100%" onclick="goTo('homeScreen')">
+            Back to Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="myOrderScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge9">0</span></button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 380px;
+            width: 100%;
+          "
+        >
+          <h3 style="margin-bottom: 16px">Your Order</h3>
+          <div id="myOrderItems" style="margin-bottom: 16px"></div>
+          <div class="divider"></div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 20px;
+              font-size: 16px;
+              font-weight: 800;
+              color: var(--orange);
+            "
+          >
+            <span>Total</span><span id="myOrderTotal">$0.00</span>
+          </div>
+          <button class="btn-primary" style="width: 100%" onclick="goTo('confirmDeliveryScreen')">
+            Confirm Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="receiptScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge10">0</span></button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div class="receipt">
+          <div class="receipt-header">
+            <div class="receipt-order" id="receiptOrderId">Order #5831</div>
+            <div style="font-size: 13px; color: var(--text2); margin-bottom: 4px" id="receiptDate">
+              Feb 16, 2025
+            </div>
+          </div>
+          <div id="receiptItems"></div>
+          <div class="receipt-total">
+            <div class="receipt-row">
+              <span>Total Paid</span><span id="receiptTotal">$17.00</span>
+            </div>
+          </div>
+          <button
+            class="btn-secondary"
+            style="width: 100%; margin-top: 16px; color: var(--orange); border-color: var(--orange)"
+            onclick="showToast('PDF download starting...')"
+          >
+            Download PDF Receipt
+          </button>
+          <button class="btn-primary" style="width: 100%; margin-top: 10px" onclick="reorderThis()">
+            Re-order This
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="orderHistoryScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">🛒</button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button
+          ><button class="user-btn" onclick="goTo('profileScreen')">👤</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 400px;
+            width: 100%;
+          "
+        >
+          <h3 style="margin-bottom: 16px">Order History</h3>
+          <div class="order-hist-item" onclick="goTo('receiptScreen')">
+            <div class="order-hist-top">
+              <div class="order-id">Order #93821</div>
+              <span class="order-badge badge-green">Delivered</span>
+            </div>
+            <div class="order-meta">Feb 5, 2026 • 3 items</div>
+          </div>
+          <div class="order-hist-item" onclick="goTo('receiptScreen')">
+            <div class="order-hist-top">
+              <div class="order-id">Order #93755</div>
+              <span class="order-badge badge-red">Cancelled</span>
+            </div>
+            <div class="order-meta">Jan 28, 2026 • 1 item</div>
+          </div>
+          <div class="order-hist-item" onclick="goTo('receiptScreen')">
+            <div class="order-hist-top">
+              <div class="order-id">Order #93701</div>
+              <span class="order-badge badge-green">Delivered</span>
+            </div>
+            <div class="order-meta">Jan 15, 2026 • 2 items</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="profileScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('homeScreen');
+                return false;
+              "
+              >Menu</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('aboutScreen');
+                return false;
+              "
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goTo('contactScreen');
+                return false;
+              "
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge11">0</span></button
+          ><button class="btn-order" onclick="goTo('menuScreen')">Order Now</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 360px;
+            width: 100%;
+          "
+        >
+          <div class="profile-avatar" id="profileAvatarIcon">S</div>
+          <div class="profile-name" id="profileNameDisplay">Stephen</div>
+          <div
+            style="text-align: center; font-size: 13px; color: var(--text2); margin-bottom: 16px"
+            id="profileEmailDisplay"
+          >
+            stephen@email.com
+          </div>
+          <div class="profile-stats">
+            <div class="stat-box">
+              <div class="stat-num">12</div>
+              <div class="stat-lbl">Orders</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">490</div>
+              <div class="stat-lbl">Points</div>
+            </div>
+          </div>
+          <ul class="profile-menu">
+            <li onclick="goTo('editProfileScreen')">
+              <div class="pmenu-left">
+                <div class="pmenu-icon">✏️</div>
+                Edit Profile
+              </div>
+              <span class="pmenu-arrow">›</span>
+            </li>
+            <li onclick="showToast('Rate your experience!')">
+              <div class="pmenu-left">
+                <div class="pmenu-icon">⭐</div>
+                Rate Experience
+              </div>
+              <span class="pmenu-arrow">›</span>
+            </li>
+            <li onclick="goTo('orderHistoryScreen')">
+              <div class="pmenu-left">
+                <div class="pmenu-icon">📋</div>
+                Order History
+              </div>
+              <span class="pmenu-arrow">›</span>
+            </li>
+            <li onclick="goTo('contactScreen')">
+              <div class="pmenu-left">
+                <div class="pmenu-icon">💬</div>
+                Customer Support
+              </div>
+              <span class="pmenu-arrow">›</span>
+            </li>
+            <li class="logout-text" onclick="showLogoutConfirm()">
+              <div class="pmenu-left" style="color: var(--red)">
+                <div class="pmenu-icon">🚪</div>
+                Log Out
+              </div>
+              <span class="pmenu-arrow" style="color: var(--red)">›</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="editProfileScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒<span class="cart-badge" id="cartBadge12">0</span>
+          </button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          background: url(&quot;https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div style="flex: 1; padding: 40px; display: flex; gap: 32px">
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.75);
+              border-radius: 16px;
+              padding: 28px;
+              max-width: 400px;
+              width: 100%;
+            "
+          >
+            <button
+              class="back-btn"
+              style="padding: 0; margin-bottom: 16px"
+              onclick="goTo('profileScreen')"
+            >
+              ← Back
+            </button>
+            <h3 style="margin-bottom: 20px">Edit Profile</h3>
+            <div class="form-group">
+              <label>Full Name</label
+              ><input type="text" id="editName" placeholder="John Doe" value="Stephen" />
+            </div>
+            <div class="form-group">
+              <label>Email</label
+              ><input
+                type="email"
+                id="editEmail"
+                placeholder="your@email.com"
+                value="stephen@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label
+              ><input type="tel" id="editPhone" placeholder="+1 234 567 890" />
+            </div>
+            <button
+              class="btn-primary"
+              style="width: 100%; margin-top: 8px"
+              onclick="saveProfile()"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="reviewScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right">
+          <button class="btn-order" onclick="goTo('homeScreen')">Back to Home</button>
+        </div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 40px;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 380px;
+            width: 100%;
+          "
+        >
+          <p style="color: var(--text2); font-size: 13px; margin-bottom: 4px">← Back</p>
+          <h3>Enjoy your meal!</h3>
+          <p style="color: var(--text2); font-size: 14px; margin: 8px 0" id="reviewItemName">
+            How did the Double Cheese Deluxe taste?
+          </p>
+          <div class="stars" id="starsRow">
+            <span class="star on" onclick="setRating(1)">★</span>
+            <span class="star on" onclick="setRating(2)">★</span>
+            <span class="star on" onclick="setRating(3)">★</span>
+            <span class="star" onclick="setRating(4)">★</span>
+            <span class="star" onclick="setRating(5)">★</span>
+          </div>
+          <div class="form-group" style="margin-top: 16px">
+            <textarea
+              id="reviewText"
+              rows="3"
+              style="
+                width: 100%;
+                background: var(--card);
+                border: 1px solid #333;
+                border-radius: 10px;
+                padding: 12px;
+                color: var(--text);
+                font-family: &quot;Nunito&quot;;
+                resize: none;
+                outline: none;
+              "
+              placeholder="Write your review..."
+            ></textarea>
+          </div>
+          <button class="btn-primary" style="width: 100%" onclick="submitReview()">
+            Submit Review
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="confirm-overlay" id="logoutOverlay">
+      <div class="confirm-box">
+        <h3>Are you sure?</h3>
+        <p>You will need to login again.</p>
+        <div class="confirm-btns">
+          <button
+            class="btn-cancel"
+            onclick="document.getElementById('logoutOverlay').classList.remove('open')"
+          >
+            Cancel
+          </button>
+          <button class="btn-danger" onclick="doLogout()">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="logoutSuccessScreen">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <div><div class="logo-text">BURGER HOUSE</div></div>
+        </div>
+        <div class="nav-right"></div>
+      </nav>
+      <div
+        style="
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          background: url(&quot;https://images.unsplash.com/photo-1550547660-d9450f859349?w=1400&q=80&quot;)
+            center/cover;
+        "
+      >
+        <div
+          style="
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            max-width: 360px;
+          "
+        >
+          <div class="status-icon success" style="margin-bottom: 16px">
+            <span style="color: var(--green); font-size: 36px">✓</span>
+          </div>
+          <h2>Logged Out Successfully</h2>
+          <p style="color: var(--text2); margin: 10px 0 28px; font-size: 14px">
+            See you soon for your next burger!
+          </p>
+          <button
+            class="btn-primary"
+            style="width: 100%"
+            onclick="
+              goTo('splash');
+              setTimeout(() => {
+                document.getElementById('splashModal').classList.add('open');
+              }, 100);
+            "
+          >
+            Go to Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const menuData = [
+        {
+          id: 1,
+          name: "Double Cheese Deluxe",
+          desc: "Double beef patty, aged cheddar, pickles, special sauce",
+          price: 14.5,
+          cat: "burgers",
+          img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80",
+        },
+        {
+          id: 2,
+          name: "Big Juicy Classic",
+          desc: "Single juicy beef patty, fresh tomatoes, lettuce, onions",
+          price: 11,
+          cat: "burgers",
+          img: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80",
+        },
+        {
+          id: 3,
+          name: "Smoky BBQ Burger",
+          desc: "Beef patty, smoky BBQ sauce, bacon, crispy onion rings",
+          price: 13,
+          cat: "burgers",
+          img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&q=80",
+        },
+        {
+          id: 4,
+          name: "Spicy Habanero",
+          desc: "Fiery habanero sauce, jalape\xF1os, pepper jack cheese",
+          price: 12.5,
+          cat: "burgers",
+          img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80",
+        },
+        {
+          id: 5,
+          name: "Classic Cheeseburger",
+          desc: "Simple, perfect, cheesy. The original.",
+          price: 10,
+          cat: "burgers",
+          img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=600&q=80",
+        },
+        {
+          id: 6,
+          name: "Large Fries",
+          desc: "Crispy golden fries seasoned with our secret blend",
+          price: 4,
+          cat: "fries",
+          img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80",
+        },
+        {
+          id: 7,
+          name: "Loaded Cheese Fries",
+          desc: "Fries loaded with cheddar sauce and bacon bits",
+          price: 5.5,
+          cat: "fries",
+          img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600&q=80",
+        },
+        {
+          id: 8,
+          name: "Sweet Potato Fries",
+          desc: "Crispy sweet potato fries with dipping sauce",
+          price: 4.5,
+          cat: "fries",
+          img: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=600&q=80",
+        },
+        {
+          id: 9,
+          name: "Classic Cola",
+          desc: "Chilled Coca-Cola served over ice",
+          price: 2.5,
+          cat: "drinks",
+          img: "https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=600&q=80",
+        },
+        {
+          id: 10,
+          name: "Vanilla Shake",
+          desc: "Thick creamy vanilla milkshake",
+          price: 5,
+          cat: "drinks",
+          img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80",
+        },
+        {
+          id: 11,
+          name: "Lemonade",
+          desc: "Fresh squeezed lemonade with mint",
+          price: 3,
+          cat: "drinks",
+          img: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80",
+        },
+        {
+          id: 12,
+          name: "Burger Combo #1",
+          desc: "Double Cheese Deluxe + Large Fries + Classic Cola",
+          price: 19,
+          cat: "combos",
+          img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80",
+        },
+        {
+          id: 13,
+          name: "Family Combo",
+          desc: "4 Classic burgers + 2 Large Fries + 4 Drinks",
+          price: 45,
+          cat: "combos",
+          img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80",
+        },
+        {
+          id: 14,
+          name: "Mushroom Swiss",
+          desc: "Swiss cheese, saut\xE9ed mushrooms, garlic aioli",
+          price: 12,
+          cat: "varieties",
+          img: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=600&q=80",
+        },
+        {
+          id: 15,
+          name: "Chicken Crispy",
+          desc: "Crispy fried chicken fillet, coleslaw, pickles",
+          price: 11.5,
+          cat: "varieties",
+          img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&q=80",
+        },
+      ];
+      let cart = [],
+        currentItem = null,
+        currentQty = 1,
+        currentRating = 3,
+        userName = "Stephen",
+        userEmail = "stephen@email.com";
+      function closeSplashModal(e) {
+        (document.getElementById("splashModal").classList.remove("open"), goTo(e));
+      }
+      function goTo(e) {
+        document.querySelectorAll(".screen").forEach((n) => n.classList.remove("active"));
+        const t = document.getElementById(e);
+        (t && (t.classList.add("active"), window.scrollTo(0, 0)),
+          updateCartBadges(),
+          e === "homeScreen" && renderMenuGrid("homeMenuGrid", menuData.slice(0, 6)),
+          e === "menuScreen" && renderMenuGrid("menuGrid", menuData),
+          e === "aboutScreen" && renderMenuGrid("aboutTrending", menuData.slice(0, 3)),
+          e === "myOrderScreen" && renderMyOrder(),
+          e === "receiptScreen" && renderReceipt(),
+          e === "paymentMethodScreen" && updatePayTotals(),
+          e === "confirmPaymentScreen" &&
+            (document.getElementById("confirmPayAmount").textContent = "$" + getTotal()));
+      }
+      function renderMenuGrid(e, t) {
+        const n = document.getElementById(e);
+        n &&
+          (n.innerHTML = t
+            .map(
+              (o) => `
+    <div class="menu-card" onclick="openModal(${o.id})">
+      <img class="menu-card-img" src="${o.img}" alt="${o.name}" loading="lazy">
+      <div class="menu-card-body">
+        <div class="menu-card-name">${o.name}</div>
+        <div class="menu-card-desc">${o.desc}</div>
+        <div class="menu-card-footer">
+          <span class="price">$${o.price.toFixed(2)}</span>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd(${o.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `,
+            )
+            .join(""));
+      }
+      function liveSearch(e, t = "homeMenuGrid") {
+        const n = e.toLowerCase(),
+          o = n
+            ? menuData.filter(
+                (c) =>
+                  c.name.toLowerCase().includes(n) ||
+                  c.desc.toLowerCase().includes(n) ||
+                  c.cat.includes(n),
+              )
+            : menuData;
+        renderMenuGrid(t, t === "homeMenuGrid" ? o.slice(0, 6) : o);
+      }
+      function doSearch(e = "homeMenuGrid") {
+        const t =
+          e === "homeMenuGrid"
+            ? document.getElementById("homeSearch").value
+            : document.getElementById("menuSearch").value;
+        liveSearch(t, e);
+      }
+      function filterCat(e, t) {
+        (document.querySelectorAll(".cat-card").forEach((o) => o.classList.remove("active")),
+          t.classList.add("active"));
+        const n = e === "all" ? menuData : menuData.filter((o) => o.cat === e);
+        renderMenuGrid("homeMenuGrid", n.slice(0, 6));
+      }
+      function filterMenuCat(e, t) {
+        (document.querySelectorAll("#menuCatBtns button").forEach((o) => {
+          ((o.style.background = "var(--card)"),
+            (o.style.color = "var(--text2)"),
+            (o.style.borderColor = "#333"));
+        }),
+          (t.style.background = "var(--orange)"),
+          (t.style.color = "#fff"),
+          (t.style.borderColor = "var(--orange)"));
+        const n = e === "all" ? menuData : menuData.filter((o) => o.cat === e);
+        renderMenuGrid("menuGrid", n);
+      }
+      function openModal(e) {
+        ((currentItem = menuData.find((t) => t.id === e)),
+          (currentQty = 1),
+          (document.getElementById("modalImg").src = currentItem.img),
+          (document.getElementById("modalName").textContent = currentItem.name),
+          (document.getElementById("modalDesc").textContent = currentItem.desc),
+          (document.getElementById("modalQty").textContent = 1),
+          document.querySelectorAll(".topping-cb").forEach((t) => (t.checked = !1)),
+          updateModalTotal(),
+          document.getElementById("itemModal").classList.add("open"));
+      }
+      function closeModal() {
+        document.getElementById("itemModal").classList.remove("open");
+      }
+      function changeQty(e) {
+        ((currentQty = Math.max(1, currentQty + e)),
+          (document.getElementById("modalQty").textContent = currentQty),
+          updateModalTotal());
+      }
+      function updateModalTotal() {
+        if (!currentItem) return;
+        let e = 0;
+        document.querySelectorAll(".topping-cb:checked").forEach((n) => (e += parseFloat(n.value)));
+        const t = (currentItem.price + e) * currentQty;
+        document.getElementById("modalTotal").textContent = t.toFixed(2);
+      }
+      document
+        .querySelectorAll(".topping-cb")
+        .forEach((e) => e.addEventListener("change", updateModalTotal));
+      function addToCart() {
+        if (!currentItem) return;
+        let e = 0;
+        const t = [];
+        document.querySelectorAll(".topping-cb:checked").forEach((c) => {
+          ((e += parseFloat(c.value)),
+            t.push(c.parentElement.textContent.trim().split("+")[0].trim()));
+        });
+        const n = (currentItem.price + e) * currentQty,
+          o = cart.find((c) => c.id === currentItem.id && c.toppings.join() === t.join());
+        (o
+          ? (o.qty += currentQty)
+          : cart.push({
+              ...currentItem,
+              qty: currentQty,
+              toppings: t,
+              unitPrice: currentItem.price + e,
+            }),
+          closeModal(),
+          renderCart(),
+          updateCartBadges(),
+          showToast(currentItem.name + " added to cart!"));
+      }
+      function quickAdd(e) {
+        const t = menuData.find((o) => o.id === e),
+          n = cart.find((o) => o.id === e && o.toppings && o.toppings.length === 0);
+        (n ? n.qty++ : cart.push({ ...t, qty: 1, toppings: [], unitPrice: t.price }),
+          renderCart(),
+          updateCartBadges(),
+          showToast(t.name + " added!"));
+      }
+      function toggleCart() {
+        (document.getElementById("cartSidebar").classList.toggle("open"), renderCart());
+      }
+      function renderCart() {
+        const e = document.getElementById("cartItems"),
+          t = document.getElementById("cartBottom");
+        if (cart.length === 0)
+          ((e.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">\u{1F6D2}</div><div style="font-weight:700;margin-bottom:8px">Your bag is empty</div><p style="font-size:14px">Looks like you haven't added any items</p><button class="btn-primary" style="margin-top:16px" onclick="toggleCart();goTo('menuScreen')">Browse Menu</button></div>`),
+            (t.style.display = "none"));
+        else {
+          e.innerHTML = cart
+            .map(
+              (o, c) => `
+      <div class="cart-item">
+        <img class="cart-item-img" src="${o.img}" alt="${o.name}" loading="lazy">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${o.name}</div>
+          <div class="cart-item-price">$${(o.unitPrice * o.qty).toFixed(2)}</div>
+          <div class="cart-item-qty">
+            <button class="qty-sm" onclick="adjustCart(${c},-1)">\u2212</button>
+            <span style="font-size:14px;font-weight:700">${o.qty}</span>
+            <button class="qty-sm" onclick="adjustCart(${c},1)">+</button>
+            <button class="qty-sm" style="margin-left:8px;color:var(--red)" onclick="removeCart(${c})">\u2715</button>
+          </div>
+        </div>
+      </div>
+    `,
+            )
+            .join("");
+          const n = cart.reduce((o, c) => o + c.unitPrice * c.qty, 0);
+          ((document.getElementById("cartSubtotal").textContent = "$" + n.toFixed(2)),
+            (document.getElementById("cartTotalPrice").textContent = "$" + (n + 2).toFixed(2)),
+            (t.style.display = "block"));
+        }
+        updateCartBadges();
+      }
+      function adjustCart(e, t) {
+        ((cart[e].qty = Math.max(1, cart[e].qty + t)), renderCart());
+      }
+      function removeCart(e) {
+        (cart.splice(e, 1), renderCart());
+      }
+      function getTotal() {
+        return (cart.reduce((t, n) => t + n.unitPrice * n.qty, 0) + 2).toFixed(2);
+      }
+      function updateCartBadges() {
+        const e = cart.reduce((t, n) => t + n.qty, 0);
+        document.querySelectorAll(".cart-badge").forEach((t) => (t.textContent = e));
+      }
+      function goToDelivery() {
+        (document.getElementById("cartSidebar").classList.remove("open"),
+          goTo("myOrderScreen"),
+          renderMyOrder());
+      }
+      function renderMyOrder() {
+        const e = document.getElementById("myOrderItems");
+        e &&
+          ((e.innerHTML = cart
+            .map(
+              (t) => `
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333;font-size:14px">
+      <span>${t.name} x${t.qty}</span>
+      <span style="color:var(--orange);font-weight:700">$${(t.unitPrice * t.qty).toFixed(2)}</span>
+    </div>
+  `,
+            )
+            .join("")),
+          (document.getElementById("myOrderTotal").textContent = "$" + getTotal()));
+      }
+      function updatePayTotals() {
+        const e = cart.reduce((o, c) => o + c.unitPrice * c.qty, 0),
+          t = document.getElementById("paySubtotal"),
+          n = document.getElementById("payTotal");
+        (t && (t.textContent = "$" + e.toFixed(2)),
+          n && (n.textContent = "$" + (e + 2).toFixed(2)));
+      }
+      function renderReceipt() {
+        const e = document.getElementById("receiptItems");
+        if (!e) return;
+        const t = new Date();
+        ((document.getElementById("receiptDate").textContent = t.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })),
+          (document.getElementById("receiptOrderId").textContent =
+            "Order #" + Math.floor(1e4 + Math.random() * 9e4)),
+          (e.innerHTML =
+            cart
+              .map(
+                (n) => `
+    <div class="receipt-row"><span>${n.name} x${n.qty}</span><span>$${(n.unitPrice * n.qty).toFixed(2)}</span></div>
+  `,
+              )
+              .join("") || '<div class="receipt-row" style="color:var(--text2)">No items</div>'),
+          (document.getElementById("receiptTotal").textContent = "$" + getTotal()));
+      }
+      function doLogin() {
+        const e = document.getElementById("loginEmail").value,
+          t = document.getElementById("loginPassword").value;
+        if (!e || !t) {
+          showToast("Please fill in all fields", !0);
+          return;
+        }
+        ((userEmail = e),
+          (document.getElementById("otpDesc").textContent = `Enter the 4-digit code sent to ${e}`),
+          goTo("otpScreen"));
+      }
+      const SHEET_URL =
+        "https://script.google.com/macros/s/AKfycbwCUAuOX1WI4jLs-64uVZyQp0sK7_jmXa1vxlw3GXW2LKtm3qHgr09NRNxiRL0YJN3Y/exec";
+      function saveToSheet(e) {
+        fetch(SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(e),
+        }).catch(() => {});
+      }
+      function doSignup() {
+        const e = document.getElementById("signupName").value,
+          t = document.getElementById("signupEmail").value,
+          n = document.getElementById("signupPassword").value;
+        if (!e || !t || !n) {
+          showToast("Please fill in all fields", !0);
+          return;
+        }
+        ((userName = e),
+          (userEmail = t),
+          (document.getElementById("profileAvatarIcon").textContent = e[0].toUpperCase()),
+          (document.getElementById("profileNameDisplay").textContent = e),
+          (document.getElementById("profileEmailDisplay").textContent = t),
+          saveToSheet({
+            sheet: "Registrations",
+            timestamp: new Date().toLocaleString(),
+            name: e,
+            email: t,
+            status: "New signup",
+          }),
+          goTo("checkEmailScreen"));
+      }
+      function doOTP() {
+        const e = document.querySelectorAll(".otp-input");
+        if (
+          Array.from(e)
+            .map((n) => n.value)
+            .join("").length < 4
+        ) {
+          showToast("Enter all 4 digits", !0);
+          return;
+        }
+        (goTo("emailVerifiedScreen"), setTimeout(() => goTo("locationScreen"), 2e3));
+      }
+      function otpMove(e, t) {
+        if (e.value && t < 4) {
+          const n = document.querySelectorAll(".otp-input")[t];
+          n && n.focus();
+        }
+      }
+      function doLocation() {
+        goTo("findingKitchenScreen");
+        let e = 0;
+        const t = document.getElementById("findingBar"),
+          n = document.getElementById("findingText"),
+          o = document.getElementById("findingSubtext"),
+          c = document.getElementById("findingIcon"),
+          i = setInterval(() => {
+            ((e += 3),
+              t && (t.style.width = Math.min(e, 100) + "%"),
+              e >= 50 &&
+                (n && (n.textContent = "Nearest kitchen found..."),
+                o && (o.textContent = "Located the nearest Burger House"),
+                c && (c.textContent = "\u{1F4CD}")),
+              e >= 100 &&
+                (clearInterval(i),
+                setTimeout(() => {
+                  (goTo("preparingScreen"), setTimeout(() => goTo("homeScreen"), 2500));
+                }, 500)));
+          }, 60);
+      }
+      function selectPay(e) {
+        (document.querySelectorAll(".pay-method").forEach((t) => t.classList.remove("selected")),
+          e.classList.add("selected"));
+      }
+      function doPayment() {
+        (goTo("confirmPaymentScreen"),
+          (document.getElementById("confirmPayAmount").textContent = "$" + getTotal()));
+      }
+      function doFinalPayment() {
+        if (Math.random() > 0.15) {
+          const t = "#BH-" + Math.floor(1e4 + Math.random() * 9e4);
+          ((document.getElementById("paySuccessOrderId").textContent = t),
+            (document.getElementById("paySuccessAmount").textContent = "$" + getTotal()),
+            goTo("paymentSuccessScreen"));
+        } else goTo("paymentDeclinedScreen");
+      }
+      function reorderThis() {
+        (goTo("menuScreen"), showToast("Items added to cart!"));
+      }
+      function saveProfile() {
+        const e = document.getElementById("editName").value,
+          t = document.getElementById("editEmail").value;
+        if (!e || !t) {
+          showToast("Please fill required fields", !0);
+          return;
+        }
+        ((userName = e),
+          (userEmail = t),
+          (document.getElementById("profileAvatarIcon").textContent = e[0].toUpperCase()),
+          (document.getElementById("profileNameDisplay").textContent = e),
+          (document.getElementById("profileEmailDisplay").textContent = t),
+          showToast("Profile updated!"),
+          setTimeout(() => goTo("profileScreen"), 1e3));
+      }
+      function showCancelOrder() {
+        document.getElementById("cancelOrderOverlay").classList.add("open");
+      }
+      function closeCancelOrder() {
+        document.getElementById("cancelOrderOverlay").classList.remove("open");
+      }
+      function doCancelOrder() {
+        (closeCancelOrder(), (cart = []), updateCartBadges(), goTo("orderCancelledScreen"));
+      }
+      function showLogoutConfirm() {
+        document.getElementById("logoutOverlay").classList.add("open");
+      }
+      function doLogout() {
+        (document.getElementById("logoutOverlay").classList.remove("open"),
+          (cart = []),
+          goTo("logoutSuccessScreen"));
+      }
+      function setRating(e) {
+        ((currentRating = e),
+          document.querySelectorAll(".star").forEach((t, n) => t.classList.toggle("on", n < e)));
+      }
+      function submitReview() {
+        (showToast(
+          "Thank you for your review! \u2B50".repeat(currentRating > 3 ? 1 : 0) +
+            " Review submitted!",
+        ),
+          setTimeout(() => goTo("homeScreen"), 1200));
+      }
+      const chatReplies = [
+        "I understand your concern. Let me check your order right away!",
+        "Our team is on it! Expected resolution in 5 minutes.",
+        "I'm sorry to hear that! We'll make it right for you.",
+        "Your order is currently being prepared. ETA is 15 minutes.",
+        "We apologize for any inconvenience. A full refund will be processed.",
+        "Great news! Your burger is on its way! \u{1F354}",
+      ];
+      function sendChat() {
+        const e = document.getElementById("chatInput"),
+          t = e.value.trim();
+        if (!t) return;
+        const n = document.getElementById("chatMessages");
+        ((n.innerHTML += `<div class="chat-msg user">${t}</div>`),
+          (e.value = ""),
+          (n.scrollTop = n.scrollHeight),
+          setTimeout(() => {
+            const o = chatReplies[Math.floor(Math.random() * chatReplies.length)];
+            ((n.innerHTML += `<div class="chat-msg support">${o}</div>`),
+              (n.scrollTop = n.scrollHeight));
+          }, 1e3));
+      }
+      function showToast(e, t = !1) {
+        const n = document.getElementById("toast");
+        ((n.textContent = e),
+          (n.className = "toast" + (t ? " error" : "")),
+          n.classList.add("show"),
+          setTimeout(() => n.classList.remove("show"), 3e3));
+      }
+      (window.addEventListener("load", () => {
+        setTimeout(() => {
+          (goTo("splash"), document.getElementById("splashModal").classList.add("open"));
+        }, 2200);
+      }),
+        document.getElementById("itemModal").addEventListener("click", function (e) {
+          e.target === this && closeModal();
+        }),
+        renderMenuGrid("homeMenuGrid", menuData.slice(0, 6)),
+        renderMenuGrid("menuGrid", menuData),
+        renderMenuGrid("aboutTrending", menuData.slice(0, 3)));
+    </script>
+  </body>
+</html>

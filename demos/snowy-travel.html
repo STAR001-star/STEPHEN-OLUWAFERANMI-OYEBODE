@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snowy Spring Global Travels and Tours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #06142b;
+        --navy: #0a2342;
+        --blue: #1565c0;
+        --blue-bright: #2f8fff;
+        --glow: #4fa8ff;
+        --skyL: #e3f0ff;
+        --skyLL: #f0f7ff;
+        --cloud: #f7faff;
+        --slate: #5c7290;
+        --amber: #ffb347;
+        --border: rgba(21, 101, 192, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: var(--cloud);
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .hd {
+        font-family: Poppins, sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 30px;
+      }
+      section {
+        padding: 88px 0;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .glow-btn {
+        position: relative;
+      }
+      .glow-btn:after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 100px;
+        background: linear-gradient(135deg, var(--blue-bright), var(--glow));
+        opacity: 0;
+        filter: blur(14px);
+        transition: opacity 0.3s;
+        z-index: -1;
+      }
+      .glow-btn:hover:after {
+        opacity: 0.65;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 13px 26px;
+        border-radius: 100px;
+        transition: all 0.25s;
+        font-family: Inter, sans-serif;
+      }
+      .btn:disabled {
+        opacity: 0.75;
+        cursor: not-allowed;
+      }
+      .btn-dark {
+        background: var(--navy);
+        color: #fff;
+      }
+      .btn-dark:hover:not(:disabled) {
+        background: var(--blue);
+        transform: translateY(-2px);
+        box-shadow: 0 0 28px #2f8fff8c;
+      }
+      .btn-light {
+        background: #fff;
+        color: var(--navy);
+      }
+      .btn-light:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 24px #fff6;
+      }
+      .btn-out {
+        background: transparent;
+        color: #fff;
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+      }
+      .btn-out:hover {
+        background: #ffffff1f;
+        box-shadow: 0 0 20px #ffffff40;
+      }
+      .btn-wa {
+        background: #25d366;
+        color: #fff;
+      }
+      .btn-wa:hover {
+        background: #1eb959;
+        box-shadow: 0 0 24px #25d36680;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: #f7faffeb;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 80px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+      }
+      .nav-link {
+        font-size: 14px;
+        color: var(--ink);
+        opacity: 0.75;
+        font-weight: 500;
+        transition: all 0.15s;
+      }
+      .nav-link:hover {
+        opacity: 1;
+        color: var(--blue);
+      }
+      .logo-shell {
+        position: relative;
+        width: 50px;
+        height: 50px;
+        background: #fff;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 14px #1565c00f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .logo-svg-main {
+        width: 100%;
+        height: 100%;
+      }
+      @keyframes logoPlaneSpin {
+        0% {
+          transform: rotate(0);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .soaring-plane-group {
+        transform-origin: 50px 50px;
+        animation: logoPlaneSpin 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .hero-img-wrap {
+        position: relative;
+        height: 680px;
+        overflow: hidden;
+      }
+      .hero-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #06142b80, #06142b2e 40%, #06142bd9);
+      }
+      .hero-content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: #fff;
+        text-align: left;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        color: #9ad0ff;
+        font-weight: 600;
+        margin-bottom: 16px;
+        text-shadow: 0 0 14px rgba(79, 168, 255, 0.6);
+      }
+      .hero-title {
+        font-size: clamp(32px, 5.2vw, 56px);
+        font-weight: 700;
+        line-height: 1.1;
+        max-width: 680px;
+      }
+      .hero-title span {
+        color: #7fc2ff;
+        text-shadow: 0 0 22px rgba(127, 194, 255, 0.55);
+      }
+      .search-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow:
+          0 0 0 1px #1565c014,
+          0 26px 60px -24px #06142b66,
+          0 0 40px #2f8fff2e;
+        padding: 22px 26px;
+        position: relative;
+      }
+      .search-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 16px;
+        align-items: end;
+      }
+      label {
+        font-size: 11px;
+        color: var(--slate);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 7px;
+      }
+      input,
+      select {
+        width: 100%;
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        padding: 11px 14px;
+        font-size: 14px;
+        font-family: inherit;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px var(--skyL);
+      }
+      .search-input-wrap {
+        position: relative;
+      }
+      .search-icon-sm {
+        position: absolute;
+        left: 13px;
+        top: 38px;
+        width: 16px;
+        height: 16px;
+        color: var(--slate);
+      }
+      #heroDest {
+        padding-left: 38px;
+      }
+      .dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        margin-top: 6px;
+        box-shadow: 0 18px 40px -16px #06142b4d;
+        max-height: 320px;
+        overflow-y: auto;
+        z-index: 40;
+        display: none;
+      }
+      .dropdown.open {
+        display: block;
+      }
+      .dd-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 16px;
+        cursor: pointer;
+        transition: background 0.12s;
+      }
+      .dd-item:hover {
+        background: var(--skyL);
+      }
+      .dd-flag {
+        width: 22px;
+        height: 15px;
+        object-fit: cover;
+        border-radius: 3px;
+        box-shadow: 0 1px 3px #00000026;
+      }
+      .dd-name {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .dd-cont {
+        font-size: 11px;
+        color: var(--slate);
+        margin-left: auto;
+      }
+      .dd-empty {
+        padding: 18px 16px;
+        font-size: 13px;
+        color: var(--slate);
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--blue);
+        text-shadow: 0 0 18px rgba(21, 101, 192, 0.25);
+      }
+      .pass {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow:
+          0 22px 60px -28px #06142b59,
+          0 0 40px #2f8fff1f;
+      }
+      .pass-stub {
+        background: var(--skyLL);
+        border-top: 1.5px dashed var(--border);
+        padding: 18px 26px;
+      }
+      .board {
+        background: var(--ink);
+        color: #e8f0fe;
+      }
+      .board-row {
+        display: grid;
+        grid-template-columns: 58px 1fr 110px;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13.5px;
+        align-items: center;
+      }
+      .board-row:last-child {
+        border-bottom: none;
+      }
+      .tag-amber {
+        color: var(--amber);
+        text-shadow: 0 0 10px rgba(255, 179, 71, 0.5);
+      }
+      .svc-section {
+        position: relative;
+        background: var(--ink);
+        overflow: hidden;
+      }
+      .svc-bg {
+        position: absolute;
+        inset: 0;
+        opacity: 0.35;
+      }
+      .svc-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .svc-fade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #06142bb3, #06142bf5);
+      }
+      .svc-card2 {
+        position: relative;
+        z-index: 2;
+        background: #ffffff0d;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 30px 26px;
+        transition: all 0.3s;
+        backdrop-filter: blur(4px);
+      }
+      .svc-card2:hover {
+        transform: translateY(-6px);
+        background: #ffffff17;
+        box-shadow: 0 0 32px #2f8fff40;
+      }
+      .svc-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), var(--blue-bright));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        box-shadow: 0 0 24px #2f8fff66;
+      }
+      .land-card {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        height: 280px;
+        cursor: pointer;
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .land-card:hover {
+        transform: translateY(-6px);
+        box-shadow:
+          0 20px 44px -18px #06142b66,
+          0 0 36px #2f8fff40;
+      }
+      .land-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s ease;
+      }
+      .land-card:hover img {
+        transform: scale(1.08);
+      }
+      .land-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #06142b00 40%, #06142beb);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 8px;
+      }
+      .flag-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff26;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 6px 12px;
+        border-radius: 100px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 4px 12px #00000026;
+        margin-bottom: 2px;
+      }
+      .flag-img {
+        width: 20px;
+        height: 14px;
+        object-fit: cover;
+        border-radius: 2px;
+        box-shadow: 0 1px 2px #0003;
+      }
+      .flag-text {
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .guide-item {
+        border-bottom: 1px solid var(--border);
+      }
+      .guide-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+        text-align: left;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+      }
+      .chev {
+        transition: transform 0.25s;
+        color: var(--slate);
+      }
+      .chev.open {
+        transform: rotate(180deg);
+      }
+      .guide-body {
+        display: none;
+        font-size: 15px;
+        color: var(--slate);
+        line-height: 1.75;
+        padding-bottom: 24px;
+        max-width: 660px;
+      }
+      .slot-btn,
+      .date-btn {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 6px;
+        font-size: 13px;
+        background: #fff;
+        color: var(--ink);
+        transition: all 0.15s;
+        text-align: center;
+      }
+      .date-btn {
+        font-size: 11.5px;
+        padding: 9px 4px;
+        line-height: 1.4;
+      }
+      .slot-btn:hover,
+      .slot-btn.on,
+      .date-btn:hover,
+      .date-btn.on {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+        box-shadow: 0 0 14px #1565c04d;
+      }
+      .custom-date-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        background: var(--skyLL);
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        flex-wrap: wrap;
+      }
+      .custom-date-label {
+        font-size: 13px;
+        color: var(--navy);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .custom-date-input {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 13.5px;
+        color: var(--ink);
+        background: #fff;
+        outline: none;
+        font-family: Inter, sans-serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex: 1;
+        min-width: 140px;
+      }
+      .custom-date-input:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px var(--skyL);
+      }
+      .contact-section {
+        background: var(--ink);
+        color: #e8f0fe;
+      }
+      .quote-box {
+        background: #ffffff0f;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        padding: 32px 28px;
+        box-shadow: 0 0 40px #2f8fff14;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-in.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (max-width: 920px) {
+        .hero-grid,
+        .contact-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .svc-grid,
+        .land-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+        .search-row {
+          grid-template-columns: 1fr !important;
+        }
+        .nav-links {
+          display: none;
+        }
+        .mobile-toggle {
+          display: flex !important;
+        }
+      }
+      @media (max-width: 600px) {
+        .svc-grid,
+        .land-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .date-grid {
+          grid-template-columns: repeat(3, 1fr) !important;
+        }
+        .slot-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+      }
+      .mobile-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        border: 1.5px solid var(--border);
+        font-size: 20px;
+      }
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 30px 26px;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .form-error {
+        display: none;
+        background: #ff4d4d1f;
+        color: #ff4d4d;
+        border: 1px solid rgba(255, 77, 77, 0.3);
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav-inner">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div class="logo-shell">
+            <svg class="logo-svg-main" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="44" stroke="#8cc63f" stroke-width="1.3" fill="none" />
+              <circle cx="50" cy="50" r="41.5" stroke="#1565c0" stroke-width="1.3" fill="none" />
+              <circle cx="50" cy="50" r="39" stroke="#0a2342" stroke-width="1.3" fill="none" />
+              <circle cx="50" cy="50" r="36.5" stroke="#8cc63f" stroke-width="1" fill="none" />
+
+              <polygon points="39,56 55,34 59,56" fill="#009ada" />
+
+              <polygon points="53,49 59,34 64,49" fill="#5c3483" />
+
+              <polygon points="57,47 64,32 68,41" fill="#8cc63f" />
+
+              <path
+                d="M22,54 C26,51 31,51 35,53"
+                stroke="#0b3c5d"
+                stroke-width="1.6"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M21,57 C27,51 33,52 36,54"
+                stroke="#009ada"
+                stroke-width="1"
+                fill="none"
+                stroke-linecap="round"
+              />
+
+              <g class="soaring-plane-group">
+                <path
+                  d="M53,49 L72,42 L65,48 L69,51 L60,50 L57,53 L56,50 Z"
+                  fill="#00aeef"
+                  stroke="#1565c0"
+                  stroke-width="0.3"
+                />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div
+              class="hd"
+              style="font-size: 17px; font-weight: 700; line-height: 1.1; color: var(--navy)"
+            >
+              Snowy Spring
+            </div>
+            <div
+              style="
+                font-size: 9.5px;
+                letter-spacing: 0.11em;
+                color: var(--slate);
+                font-weight: 600;
+              "
+            >
+              GLOBAL TRAVELS &amp; TOURS
+            </div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="scrollTo2('hero')">Home</button>
+          <button class="nav-link" onclick="scrollTo2('about')">About</button>
+          <button class="nav-link" onclick="scrollTo2('book')">Booking</button>
+          <button class="nav-link" onclick="scrollTo2('contact')">Contact</button>
+          <button class="btn btn-dark glow-btn" onclick="scrollTo2('book')">Book a call →</button>
+        </div>
+        <button
+          class="mobile-toggle"
+          onclick="document.getElementById('mmenu').classList.toggle('open')"
+        >
+          ☰
+        </button>
+      </div>
+      <div class="mobile-menu" id="mmenu">
+        <button class="nav-link" onclick="scrollTo2('hero')">Home</button>
+        <button class="nav-link" onclick="scrollTo2('about')">About</button>
+        <button class="nav-link" onclick="scrollTo2('book')">Booking</button>
+        <button class="nav-link" onclick="scrollTo2('contact')">Contact</button>
+      </div>
+    </nav>
+
+    <section id="hero" style="padding: 0">
+      <div class="hero-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1600&q=80"
+          alt="infinity pool ocean view"
+        />
+        <div class="hero-overlay"></div>
+        <div class="wrap hero-content">
+          <div class="eyebrow">IBADAN &nbsp;✈&nbsp; EVERYWHERE</div>
+          <h1 class="hd hero-title">Peace of mind, <span>wherever</span> you fly.</h1>
+          <p
+            style="
+              margin-top: 18px;
+              font-size: 17px;
+              max-width: 480px;
+              color: rgba(255, 255, 255, 0.85);
+              line-height: 1.65;
+              font-family: &quot;Inter&quot;, sans-serif;
+            "
+          >
+            Flights, visas, study placements, holidays and hotels — planned and booked without ever
+            visiting an office.
+          </p>
+          <div style="display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap">
+            <button class="btn btn-light glow-btn" onclick="scrollTo2('book')">
+              Book a consultation →
+            </button>
+            <button class="btn btn-out" onclick="document.getElementById('heroDest').focus()">
+              Find your country
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap" style="position: relative; margin-top: -56px; z-index: 5">
+        <div class="search-card">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <label>Search your destination</label>
+              <svg
+                class="search-icon-sm"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.5" y2="16.5" />
+              </svg>
+              <input
+                id="heroDest"
+                placeholder="Type a country, e.g. United Kingdom"
+                autocomplete="off"
+                oninput="onHeroSearch()"
+                onfocus="onHeroSearch()"
+              />
+              <div class="dropdown" id="heroDropdown"></div>
+            </div>
+            <div>
+              <label>Service needed</label
+              ><select id="heroService">
+                <option>Flight bookings</option>
+                <option>Visa guidance</option>
+                <option>Holiday packages</option>
+                <option>Study abroad</option>
+                <option>Hotels</option>
+              </select>
+            </div>
+            <button class="btn btn-dark glow-btn" style="height: 46px" onclick="heroSearchGo()">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="padding-top: 64px">
+      <div
+        class="wrap fade-in hero-grid"
+        style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center"
+      >
+        <div>
+          <div
+            style="
+              font-size: 11px;
+              letter-spacing: 0.1em;
+              color: var(--blue);
+              margin-bottom: 14px;
+              font-weight: 600;
+            "
+          >
+            ABOUT US
+          </div>
+          <h2
+            class="hd"
+            style="font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; line-height: 1.2"
+          >
+            Your trip, planned from your phone — no office visit needed.
+          </h2>
+          <p style="color: var(--slate); font-size: 16px; margin-top: 16px; line-height: 1.75">
+            Snowy Spring Global Travels and Tours is an Ibadan-based travel consultancy handling
+            flights, visas, holiday packages, study abroad placements and hotels for travellers
+            across Nigeria. Everything from your first enquiry to your boarding gate is managed
+            remotely — by phone, WhatsApp, or a booked call.
+          </p>
+          <div style="display: flex; gap: 36px; margin-top: 32px; flex-wrap: wrap">
+            <div>
+              <div class="stat-num hd">195+</div>
+              <div style="font-size: 12px; color: var(--slate); margin-top: 2px">
+                Countries served
+              </div>
+            </div>
+            <div>
+              <div class="stat-num hd">10+</div>
+              <div style="font-size: 12px; color: var(--slate); margin-top: 2px">
+                Years experience
+              </div>
+            </div>
+            <div>
+              <div class="stat-num hd">24h</div>
+              <div style="font-size: 12px; color: var(--slate); margin-top: 2px">Response time</div>
+            </div>
+          </div>
+        </div>
+        <div class="pass">
+          <div style="padding: 26px 26px 20px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 24px;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    font-size: 9.5px;
+                    letter-spacing: 0.1em;
+                    color: var(--slate);
+                    font-weight: 600;
+                  "
+                >
+                  BOARDING PASS
+                </div>
+                <div class="hd" style="font-size: 18px; font-weight: 700; margin-top: 4px">
+                  Snowy Spring Travels
+                </div>
+              </div>
+
+              <div class="logo-shell" style="border-radius: 50%">
+                <svg class="logo-svg-main" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="44" stroke="#8cc63f" stroke-width="1.3" fill="none" />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="41.5"
+                    stroke="#1565c0"
+                    stroke-width="1.3"
+                    fill="none"
+                  />
+                  <circle cx="50" cy="50" r="39" stroke="#0a2342" stroke-width="1.3" fill="none" />
+                  <circle cx="50" cy="50" r="36.5" stroke="#8cc63f" stroke-width="1" fill="none" />
+                  <polygon points="39,56 55,34 59,56" fill="#009ada" />
+                  <polygon points="53,49 59,34 64,49" fill="#5c3483" />
+                  <polygon points="57,47 64,32 68,41" fill="#8cc63f" />
+                  <path
+                    d="M22,54 C26,51 31,51 35,53"
+                    stroke="#0b3c5d"
+                    stroke-width="1.6"
+                    fill="none"
+                  />
+                  <path
+                    d="M21,57 C27,51 33,52 36,54"
+                    stroke="#009ada"
+                    stroke-width="1"
+                    fill="none"
+                  />
+                  <g class="soaring-plane-group">
+                    <path
+                      d="M53,49 L72,42 L65,48 L69,51 L60,50 L57,53 L56,50 Z"
+                      fill="#00aeef"
+                      stroke="#1565c0"
+                      stroke-width="0.3"
+                    />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div
+              style="
+                background: var(--skyLL);
+                border-radius: 12px;
+                padding: 16px 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    font-size: 9.5px;
+                    letter-spacing: 0.1em;
+                    color: var(--slate);
+                    font-weight: 600;
+                  "
+                >
+                  FROM
+                </div>
+                <div class="hd" style="font-size: 28px; font-weight: 700; color: var(--navy)">
+                  IBA
+                </div>
+                <div style="font-size: 11.5px; color: var(--slate)">Ibadan</div>
+              </div>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M21 11.5L3 4.5L7 11.5L3 18.5L21 11.5Z" fill="#1565C0" />
+              </svg>
+              <div style="text-align: right">
+                <div
+                  style="
+                    font-size: 9.5px;
+                    letter-spacing: 0.1em;
+                    color: var(--slate);
+                    font-weight: 600;
+                  "
+                >
+                  TO
+                </div>
+                <div class="hd" style="font-size: 28px; font-weight: 700; color: var(--blue)">
+                  ANY
+                </div>
+                <div style="font-size: 11.5px; color: var(--slate)">Anywhere</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="pass-stub"
+            style="display: flex; justify-content: space-between; align-items: center"
+          >
+            <div>
+              <div
+                style="
+                  font-size: 9.5px;
+                  letter-spacing: 0.1em;
+                  color: var(--slate);
+                  font-weight: 600;
+                "
+              >
+                PASSENGER
+              </div>
+              <div style="font-size: 14px; font-weight: 600; margin-top: 3px">You</div>
+            </div>
+            <div style="text-align: right">
+              <div
+                style="
+                  font-size: 9.5px;
+                  letter-spacing: 0.1em;
+                  color: var(--slate);
+                  font-weight: 600;
+                "
+              >
+                STATUS
+              </div>
+              <div style="font-size: 14px; font-weight: 600; margin-top: 3px; color: #d17a00">
+                No visit needed ✓
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="board" style="padding: 46px 0">
+      <div class="wrap fade-in">
+        <div
+          style="
+            font-size: 10.5px;
+            letter-spacing: 0.12em;
+            opacity: 0.55;
+            margin-bottom: 16px;
+            font-weight: 600;
+          "
+        >
+          DEPARTURES — SERVICES WE OFFER
+        </div>
+        <div class="board-row">
+          <span style="opacity: 0.55; font-size: 12px">FLT</span><span>Flight bookings</span
+          ><span class="tag-amber" style="text-align: right; font-size: 12px">ON TIME</span>
+        </div>
+        <div class="board-row">
+          <span style="opacity: 0.55; font-size: 12px">VSA</span><span>Visa guidance</span
+          ><span class="tag-amber" style="text-align: right; font-size: 12px">ON TIME</span>
+        </div>
+        <div class="board-row">
+          <span style="opacity: 0.55; font-size: 12px">HOL</span><span>Holiday packages</span
+          ><span
+            style="
+              color: #7fe0a0;
+              text-align: right;
+              font-size: 12px;
+              text-shadow: 0 0 8px rgba(127, 224, 160, 0.5);
+            "
+            >BOARDING</span
+          >
+        </div>
+        <div class="board-row">
+          <span style="opacity: 0.55; font-size: 12px">SCH</span><span>Study abroad</span
+          ><span
+            style="
+              color: #7fe0a0;
+              text-align: right;
+              font-size: 12px;
+              text-shadow: 0 0 8px rgba(127, 224, 160, 0.5);
+            "
+            >BOARDING</span
+          >
+        </div>
+        <div class="board-row">
+          <span style="opacity: 0.55; font-size: 12px">HTL</span><span>Hotels</span
+          ><span class="tag-amber" style="text-align: right; font-size: 12px">ON TIME</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="svc-section">
+      <div class="svc-bg">
+        <img
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=80"
+          alt="mountains"
+        />
+      </div>
+      <div class="svc-fade"></div>
+      <div class="wrap fade-in" style="position: relative; z-index: 2">
+        <div style="max-width: 560px; margin-bottom: 48px">
+          <div
+            style="
+              font-size: 10.5px;
+              letter-spacing: 0.1em;
+              color: #7fc2ff;
+              margin-bottom: 12px;
+              font-weight: 600;
+            "
+          >
+            WHAT WE DO
+          </div>
+          <h2 class="hd" style="font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; color: #fff">
+            Travel Agency Services
+          </h2>
+          <p style="color: rgba(232, 240, 254, 0.7); font-size: 15.5px; margin-top: 12px">
+            One call, one consultant, zero office visits.
+          </p>
+        </div>
+        <div
+          class="svc-grid"
+          style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px"
+        >
+          <div class="svc-card2">
+            <div class="svc-badge">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+              >
+                <path d="M22 10L12 5L2 10L12 15L22 10Z" />
+                <path d="M6 12V17C6 17 8 19 12 19C16 19 18 17 18 17V12" />
+              </svg>
+            </div>
+            <h3 class="hd" style="font-size: 17px; font-weight: 600; color: #fff">Study Abroad</h3>
+            <p
+              style="
+                font-size: 14px;
+                color: rgba(232, 240, 254, 0.65);
+                margin-top: 8px;
+                line-height: 1.6;
+              "
+            >
+              School placement, admission letters and visa support for students heading overseas.
+            </p>
+          </div>
+          <div class="svc-card2">
+            <div class="svc-badge">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+              >
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <line x1="8" y1="8" x2="16" y2="8" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+              </svg>
+            </div>
+            <h3 class="hd" style="font-size: 17px; font-weight: 600; color: #fff">Visa Guidance</h3>
+            <p
+              style="
+                font-size: 14px;
+                color: rgba(232, 240, 254, 0.65);
+                margin-top: 8px;
+                line-height: 1.6;
+              "
+            >
+              Document checklists, application review and embassy-ready paperwork.
+            </p>
+          </div>
+          <div class="svc-card2">
+            <div class="svc-badge">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+              >
+                <path d="M21 11.5L3 4.5L7 11.5L3 18.5L21 11.5Z" fill="#fff" />
+              </svg>
+            </div>
+            <h3 class="hd" style="font-size: 17px; font-weight: 600; color: #fff">
+              Flight Bookings
+            </h3>
+            <p
+              style="
+                font-size: 14px;
+                color: rgba(232, 240, 254, 0.65);
+                margin-top: 8px;
+                line-height: 1.6;
+              "
+            >
+              Domestic and international tickets, sourced and compared so you don't overpay.
+            </p>
+          </div>
+          <div class="svc-card2">
+            <div class="svc-badge">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+              </svg>
+            </div>
+            <h3 class="hd" style="font-size: 17px; font-weight: 600; color: #fff">
+              Holiday Packages
+            </h3>
+            <p
+              style="
+                font-size: 14px;
+                color: rgba(232, 240, 254, 0.65);
+                margin-top: 8px;
+                line-height: 1.6;
+              "
+            >
+              Vacation itineraries built around your budget.
+            </p>
+          </div>
+          <div class="svc-card2">
+            <div class="svc-badge">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+              >
+                <path d="M3 21V8L12 3L21 8V21" />
+                <path d="M9 21V13H15V21" />
+              </svg>
+            </div>
+            <h3 class="hd" style="font-size: 17px; font-weight: 600; color: #fff">Hotels</h3>
+            <p
+              style="
+                font-size: 14px;
+                color: rgba(232, 240, 254, 0.65);
+                margin-top: 8px;
+                line-height: 1.6;
+              "
+            >
+              Vetted accommodation booked ahead of arrival.
+            </p>
+          </div>
+          <div
+            class="svc-card2"
+            style="display: flex; flex-direction: column; justify-content: space-between"
+          >
+            <div>
+              <div class="svc-badge">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2"
+                >
+                  <path d="M13 2L3 14h7l-1 8 11-12h-7l1-8z" />
+                </svg>
+              </div>
+              <h3 class="hd" style="font-size: 17px; font-weight: 600; color: #fff">
+                Ready to go?
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: rgba(232, 240, 254, 0.65);
+                  margin-top: 8px;
+                  line-height: 1.6;
+                "
+              >
+                Book a free consultation today.
+              </p>
+            </div>
+            <button
+              class="btn glow-btn"
+              style="
+                margin-top: 14px;
+                font-size: 13px;
+                padding: 9px 18px;
+                background: rgba(255, 255, 255, 0.15);
+                color: #fff;
+                border: 1.5px solid rgba(255, 255, 255, 0.3);
+              "
+              onclick="scrollTo2('book')"
+            >
+              Book now →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinations" style="background: #fff">
+      <div class="wrap fade-in">
+        <div style="max-width: 620px; margin-bottom: 40px">
+          <div
+            style="
+              font-size: 10.5px;
+              letter-spacing: 0.1em;
+              color: var(--blue);
+              margin-bottom: 12px;
+              font-weight: 600;
+            "
+          >
+            POPULAR DESTINATIONS
+          </div>
+          <h2 class="hd" style="font-size: clamp(26px, 3.5vw, 38px); font-weight: 700">
+            Iconic places our travellers are heading to.
+          </h2>
+        </div>
+
+        <div
+          class="land-grid"
+          style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px"
+        >
+          <div class="land-card" onclick="pickCountry('United Kingdom', 'gb')">
+            <img
+              src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&q=80"
+              alt="UK"
+            />
+            <div class="land-overlay">
+              <div class="flag-badge">
+                <img class="flag-img" src="https://flagcdn.com/w40/gb.png" alt="UK flag" />
+                <span class="flag-text">UK</span>
+              </div>
+              <div
+                class="hd"
+                style="color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.01em"
+              >
+                United Kingdom
+              </div>
+            </div>
+          </div>
+
+          <div class="land-card" onclick="pickCountry('United Arab Emirates', 'ae')">
+            <img
+              src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80"
+              alt="UAE"
+            />
+            <div class="land-overlay">
+              <div class="flag-badge">
+                <img class="flag-img" src="https://flagcdn.com/w40/ae.png" alt="UAE flag" />
+                <span class="flag-text">UAE</span>
+              </div>
+              <div
+                class="hd"
+                style="color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.01em"
+              >
+                United Arab Emirates
+              </div>
+            </div>
+          </div>
+
+          <div class="land-card" onclick="pickCountry('France', 'fr')">
+            <img
+              src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&q=80"
+              alt="France"
+            />
+            <div class="land-overlay">
+              <div class="flag-badge">
+                <img class="flag-img" src="https://flagcdn.com/w40/fr.png" alt="France flag" />
+                <span class="flag-text">FR</span>
+              </div>
+              <div
+                class="hd"
+                style="color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.01em"
+              >
+                France
+              </div>
+            </div>
+          </div>
+
+          <div class="land-card" onclick="pickCountry('United States', 'us')">
+            <img
+              src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=500&q=80"
+              alt="USA"
+            />
+            <div class="land-overlay">
+              <div class="flag-badge">
+                <img class="flag-img" src="https://flagcdn.com/w40/us.png" alt="USA flag" />
+                <span class="flag-text">US</span>
+              </div>
+              <div
+                class="hd"
+                style="color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.01em"
+              >
+                United States
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="cSelected"
+          style="
+            display: none;
+            margin-top: 26px;
+            background: var(--skyL);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 24px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 14px">
+            <img
+              id="selFlag"
+              class="flag-img"
+              style="width: 32px; height: 22px; border-radius: 4px"
+            />
+            <div>
+              <div id="selName" class="hd" style="font-size: 18px; font-weight: 700"></div>
+              <div style="font-size: 13px; color: var(--slate); margin-top: 2px">
+                We assist with visas, flights, study placements & hotels
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button class="btn btn-dark glow-btn" onclick="scrollTo2('book')">
+              Book visa help →
+            </button>
+            <button
+              class="btn btn-out"
+              style="color: var(--navy); border-color: rgba(21, 101, 192, 0.3)"
+              onclick="clearSel()"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" style="background: var(--skyLL)">
+      <div class="wrap fade-in" style="max-width: 780px">
+        <div
+          style="
+            font-size: 10.5px;
+            letter-spacing: 0.1em;
+            color: var(--blue);
+            margin-bottom: 12px;
+            font-weight: 600;
+          "
+        >
+          BEFORE YOU FLY
+        </div>
+        <h2
+          class="hd"
+          style="font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; margin-bottom: 10px"
+        >
+          Know this before you book.
+        </h2>
+        <p style="color: var(--slate); font-size: 16px; margin-bottom: 36px; line-height: 1.7">
+          Essentials every traveller from Nigeria needs to understand.
+        </p>
+        <div class="guide-item">
+          <button class="guide-btn" onclick="toggleGuide(0, this)">
+            <span>Visa & documents</span><span class="chev" id="g0c">⌄</span>
+          </button>
+          <div class="guide-body" id="g0">
+            Most countries require a passport valid for at least six months beyond your travel date,
+            a clear purpose of visit, and proof you can fund the trip. Start your visa file 6–8
+            weeks ahead — embassies in Nigeria run multi-week backlogs.
+          </div>
+        </div>
+        <div class="guide-item">
+          <button class="guide-btn" onclick="toggleGuide(1, this)">
+            <span>Choosing your season</span><span class="chev" id="g1c">⌄</span>
+          </button>
+          <div class="guide-body" id="g1">
+            Europe and North America are cheaper outside June–August. UK/Schengen are mild
+            April–June and Sept–Oct. Dubai is best Nov–March. Study abroad intake usually matters
+            more than weather — most UK/Canada programmes open in September.
+          </div>
+        </div>
+        <div class="guide-item">
+          <button class="guide-btn" onclick="toggleGuide(2, this)">
+            <span>Money & packing</span><span class="chev" id="g2c">⌄</span>
+          </button>
+          <div class="guide-body" id="g2">
+            Carry local currency cash plus a travel-friendly card. Pack one layer warmer than
+            forecast, check baggage allowance before shopping. Keep scanned copies of documents
+            separate from originals.
+          </div>
+        </div>
+        <div class="guide-item">
+          <button class="guide-btn" onclick="toggleGuide(3, this)">
+            <span>Health & insurance</span><span class="chev" id="g3c">⌄</span>
+          </button>
+          <div class="guide-body" id="g3">
+            Several countries require travel insurance proof for a visa. Check vaccination
+            requirements — yellow fever certificates are commonly checked on arrival from Nigeria.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap fade-in" style="max-width: 780px">
+        <div
+          style="
+            font-size: 10.5px;
+            letter-spacing: 0.1em;
+            color: var(--blue);
+            margin-bottom: 12px;
+            font-weight: 600;
+          "
+        >
+          BOOK A CONSULTATION
+        </div>
+        <h2
+          class="hd"
+          style="font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; margin-bottom: 10px"
+        >
+          Talk to us. No office visit needed.
+        </h2>
+        <p style="color: var(--slate); font-size: 16px; margin-bottom: 38px; line-height: 1.7">
+          Pick a date and time — we'll confirm your slot via WhatsApp.
+        </p>
+
+        <div class="form-error" id="bError"></div>
+
+        <div id="bform">
+          <div style="margin-bottom: 22px">
+            <label>What do you need help with?</label>
+            <select id="btopic">
+              <option>Flight bookings</option>
+              <option>Visa guidance</option>
+              <option>Holiday packages</option>
+              <option>Study abroad</option>
+              <option>Hotels</option>
+              <option>General enquiry</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 22px">
+            <label>Pick a date</label>
+            <div
+              class="date-grid"
+              id="datesGrid"
+              style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px"
+            ></div>
+
+            <div class="custom-date-container">
+              <span class="custom-date-label">Or choose a custom date:</span>
+              <input
+                type="date"
+                id="customDatePicker"
+                class="custom-date-input"
+                onchange="handleCustomDateChange(this)"
+              />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 22px">
+            <label>Pick a time</label>
+            <div
+              class="slot-grid"
+              style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"
+            >
+              <button class="slot-btn on" onclick="selectTime(this, '9:00 AM')">9:00 AM</button>
+              <button class="slot-btn" onclick="selectTime(this, '10:30 AM')">10:30 AM</button>
+              <button class="slot-btn" onclick="selectTime(this, '12:00 PM')">12:00 PM</button>
+              <button class="slot-btn" onclick="selectTime(this, '1:30 PM')">1:30 PM</button>
+              <button class="slot-btn" onclick="selectTime(this, '3:00 PM')">3:00 PM</button>
+              <button class="slot-btn" onclick="selectTime(this, '4:30 PM')">4:30 PM</button>
+            </div>
+          </div>
+          <div
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px"
+          >
+            <div>
+              <label>Your full name</label><input id="bname" placeholder="Enter your name" />
+            </div>
+            <div><label>Phone or email</label><input id="bcontact" placeholder="0803..." /></div>
+          </div>
+          <button
+            id="submitBtn"
+            class="btn btn-dark glow-btn"
+            style="padding: 14px 32px; font-size: 15px"
+            onclick="confirmBooking()"
+          >
+            Confirm slot →
+          </button>
+        </div>
+        <div id="bconfirm" style="display: none">
+          <div class="pass" style="max-width: 480px">
+            <div style="padding: 26px 26px 20px">
+              <div style="color: #2e7d32; font-weight: 600; margin-bottom: 20px; font-size: 15px">
+                ✓ Slot reserved — confirm on WhatsApp to lock it in
+              </div>
+              <div
+                id="bdetails"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px"
+              ></div>
+              <div
+                style="margin-top: 20px; padding-top: 16px; border-top: 1.5px dashed var(--border)"
+              >
+                <div
+                  style="
+                    font-size: 9.5px;
+                    letter-spacing: 0.1em;
+                    color: var(--slate);
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                  "
+                >
+                  REFERENCE
+                </div>
+                <div
+                  class="hd"
+                  id="bref"
+                  style="font-size: 21px; font-weight: 700; color: var(--blue)"
+                ></div>
+              </div>
+            </div>
+            <div class="pass-stub" style="display: flex; gap: 12px; flex-wrap: wrap">
+              <a
+                id="walink"
+                href="#"
+                target="_blank"
+                class="btn btn-wa glow-btn"
+                style="flex: 1; justify-content: center"
+                >Confirm on WhatsApp</a
+              >
+              <button
+                class="btn btn-out"
+                style="color: var(--navy); border-color: rgba(21, 101, 192, 0.3)"
+                onclick="resetBooking()"
+              >
+                Book another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div
+        class="wrap fade-in contact-grid"
+        style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px"
+      >
+        <div>
+          <div
+            style="
+              font-size: 10.5px;
+              letter-spacing: 0.1em;
+              color: #7fc2ff;
+              margin-bottom: 16px;
+              font-weight: 600;
+            "
+          >
+            FIND US
+          </div>
+          <h2
+            class="hd"
+            style="
+              font-size: clamp(24px, 3vw, 34px);
+              font-weight: 700;
+              margin-bottom: 28px;
+              color: #fff;
+            "
+          >
+            Reach us directly.
+          </h2>
+          <div style="display: flex; flex-direction: column; gap: 18px; font-size: 15px">
+            <div style="display: flex; gap: 14px">
+              📍<span
+                >Suite 13, First Floor, Damin Plaza, opposite Grandex Mall, Ring Road, Ibadan,
+                Nigeria</span
+              >
+            </div>
+            <div style="display: flex; gap: 14px">
+              📞<span>0805 092 2468 &nbsp;·&nbsp; 0703 261 5370</span>
+            </div>
+            <div style="display: flex; gap: 14px">
+              📸<a
+                href="https://www.instagram.com/ssgtravelsandtours/"
+                target="_blank"
+                style="color: #7fc2ff"
+                >@ssgtravelsandtours</a
+              >
+            </div>
+            <div style="display: flex; gap: 14px">
+              🌐<a href="https://www.ssgtravels.com" target="_blank" style="color: #7fc2ff"
+                >www.ssgtravels.com</a
+              >
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap">
+            <a href="https://wa.me/2348050922468" target="_blank" class="btn btn-wa glow-btn"
+              >WhatsApp us</a
+            >
+            <button class="btn btn-out" onclick="scrollTo2('book')">Book a call →</button>
+          </div>
+        </div>
+        <div class="quote-box">
+          <div style="font-size: 30px; margin-bottom: 18px">❄️</div>
+          <p class="hd" style="font-size: 18px; line-height: 1.55; color: #fff; font-weight: 500">
+            "Your dream destination is one phone call away. We handle every detail so you can travel
+            with total confidence."
+          </p>
+          <p style="font-size: 13px; color: rgba(232, 240, 254, 0.55); margin-top: 18px">
+            — Snowy Spring Global Travels & Tours, Ibadan
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="background: #040e1e; padding: 28px 0">
+      <div
+        class="wrap"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+          color: rgba(232, 240, 254, 0.45);
+          font-size: 13px;
+        "
+      >
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div class="logo-shell" style="width: 32px; height: 32px; border-radius: 50%">
+            <svg class="logo-svg-main" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="44" stroke="#8cc63f" stroke-width="1.3" fill="none" />
+              <circle cx="50" cy="50" r="41.5" stroke="#1565c0" stroke-width="1.3" fill="none" />
+              <circle cx="50" cy="50" r="39" stroke="#0a2342" stroke-width="1.3" fill="none" />
+              <circle cx="50" cy="50" r="36.5" stroke="#8cc63f" stroke-width="1" fill="none" />
+              <polygon points="39,56 55,34 59,56" fill="#009ada" />
+              <polygon points="53,49 59,34 64,49" fill="#5c3483" />
+              <polygon points="57,47 64,32 68,41" fill="#8cc63f" />
+              <path d="M22,54 C26,51 31,51 35,53" stroke="#0b3c5d" stroke-width="1.6" fill="none" />
+              <path d="M21,57 C27,51 33,52 36,54" stroke="#009ada" stroke-width="1" fill="none" />
+              <g class="soaring-plane-group">
+                <path
+                  d="M53,49 L72,42 L65,48 L69,51 L60,50 L57,53 L56,50 Z"
+                  fill="#00aeef"
+                  stroke="#1565c0"
+                  stroke-width="0.3"
+                />
+              </g>
+            </svg>
+          </div>
+          <span style="margin-left: 8px"
+            >Snowy Spring Global Travels and Tours · Ibadan, Nigeria</span
+          >
+        </div>
+        <span style="font-size: 11px; letter-spacing: 0.06em">IBA → EVERYWHERE</span>
+      </div>
+    </footer>
+
+    <script>
+      const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+      function scrollTo2(e) {
+        const c = document.getElementById(e);
+        (c && c.scrollIntoView({ behavior: "smooth", block: "start" }),
+          document.getElementById("mmenu").classList.remove("open"));
+      }
+      const obs = new IntersectionObserver(
+        (e) => {
+          e.forEach((c) => {
+            c.isIntersecting && c.target.classList.add("show");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".fade-in").forEach((e) => obs.observe(e));
+      const COUNTRIES = [
+        { code: "af", n: "Afghanistan", c: "Asia" },
+        { code: "al", n: "Albania", c: "Europe" },
+        { code: "dz", n: "Algeria", c: "Africa" },
+        { code: "ad", n: "Andorra", c: "Europe" },
+        { code: "ao", n: "Angola", c: "Africa" },
+        { code: "ag", n: "Antigua and Barbuda", c: "Americas" },
+        { code: "ar", n: "Argentina", c: "Americas" },
+        { code: "am", n: "Armenia", c: "Asia" },
+        { code: "au", n: "Australia", c: "Oceania" },
+        { code: "at", n: "Austria", c: "Europe" },
+        { code: "az", n: "Azerbaijan", c: "Asia" },
+        { code: "bs", n: "Bahamas", c: "Americas" },
+        { code: "bh", n: "Bahrain", c: "Asia" },
+        { code: "bd", n: "Bangladesh", c: "Asia" },
+        { code: "bb", n: "Barbados", c: "Americas" },
+        { code: "by", n: "Belarus", c: "Europe" },
+        { code: "be", n: "Belgium", c: "Europe" },
+        { code: "bz", n: "Belize", c: "Americas" },
+        { code: "bj", n: "Benin", c: "Africa" },
+        { code: "bt", n: "Bhutan", c: "Asia" },
+        { code: "bo", n: "Bolivia", c: "Americas" },
+        { code: "ba", n: "Bosnia and Herzegovina", c: "Europe" },
+        { code: "bw", n: "Botswana", c: "Africa" },
+        { code: "br", n: "Brazil", c: "Americas" },
+        { code: "bn", n: "Brunei", c: "Asia" },
+        { code: "bg", n: "Bulgaria", c: "Europe" },
+        { code: "bf", n: "Burkina Faso", c: "Africa" },
+        { code: "bi", n: "Burundi", c: "Africa" },
+        { code: "cv", n: "Cabo Verde", c: "Africa" },
+        { code: "kh", n: "Cambodia", c: "Asia" },
+        { code: "cm", n: "Cameroon", c: "Africa" },
+        { code: "ca", n: "Canada", c: "Americas" },
+        { code: "cf", n: "Central African Republic", c: "Africa" },
+        { code: "td", n: "Chad", c: "Africa" },
+        { code: "cl", n: "Chile", c: "Americas" },
+        { code: "cn", n: "China", c: "Asia" },
+        { code: "co", n: "Colombia", c: "Americas" },
+        { code: "km", n: "Comoros", c: "Africa" },
+        { code: "cg", n: "Congo", c: "Africa" },
+        { code: "cr", n: "Costa Rica", c: "Americas" },
+        { code: "hr", n: "Croatia", c: "Europe" },
+        { code: "cu", n: "Cuba", c: "Americas" },
+        { code: "cy", n: "Cyprus", c: "Europe" },
+        { code: "cz", n: "Czech Republic", c: "Europe" },
+        { code: "dk", n: "Denmark", c: "Europe" },
+        { code: "dj", n: "Djibouti", c: "Africa" },
+        { code: "dm", n: "Dominica", c: "Americas" },
+        { code: "do", n: "Dominican Republic", c: "Americas" },
+        { code: "ec", n: "Ecuador", c: "Americas" },
+        { code: "eg", n: "Egypt", c: "Africa" },
+        { code: "sv", n: "El Salvador", c: "Americas" },
+        { code: "gq", n: "Equatorial Guinea", c: "Africa" },
+        { code: "er", n: "Eritrea", c: "Africa" },
+        { code: "ee", n: "Estonia", c: "Europe" },
+        { code: "sz", n: "Eswatini", c: "Africa" },
+        { code: "et", n: "Ethiopia", c: "Africa" },
+        { code: "fj", n: "Fiji", c: "Oceania" },
+        { code: "fi", n: "Finland", c: "Europe" },
+        { code: "fr", n: "France", c: "Europe" },
+        { code: "ga", n: "Gabon", c: "Africa" },
+        { code: "gm", n: "Gambia", c: "Africa" },
+        { code: "ge", n: "Georgia", c: "Asia" },
+        { code: "de", n: "Germany", c: "Europe" },
+        { code: "gh", n: "Ghana", c: "Africa" },
+        { code: "gr", n: "Greece", c: "Europe" },
+        { code: "gd", n: "Grenada", c: "Americas" },
+        { code: "gt", n: "Guatemala", c: "Americas" },
+        { code: "gn", n: "Guinea", c: "Africa" },
+        { code: "gw", n: "Guinea-Bissau", c: "Africa" },
+        { code: "gy", n: "Guyana", c: "Americas" },
+        { code: "ht", n: "Haiti", c: "Americas" },
+        { code: "hn", n: "Honduras", c: "Americas" },
+        { code: "hu", n: "Hungary", c: "Europe" },
+        { code: "is", n: "Iceland", c: "Europe" },
+        { code: "in", n: "India", c: "Asia" },
+        { code: "id", n: "Indonesia", c: "Asia" },
+        { code: "ir", n: "Iran", c: "Asia" },
+        { code: "iq", n: "Iraq", c: "Asia" },
+        { code: "ie", n: "Ireland", c: "Europe" },
+        { code: "il", n: "Israel", c: "Asia" },
+        { code: "it", n: "Italy", c: "Europe" },
+        { code: "jm", n: "Jamaica", c: "Americas" },
+        { code: "jp", n: "Japan", c: "Asia" },
+        { code: "jo", n: "Jordan", c: "Asia" },
+        { code: "kz", n: "Kazakhstan", c: "Asia" },
+        { code: "ke", n: "Kenya", c: "Africa" },
+        { code: "ki", n: "Kiribati", c: "Oceania" },
+        { code: "kw", n: "Kuwait", c: "Asia" },
+        { code: "kg", n: "Kyrgyzstan", c: "Asia" },
+        { code: "la", n: "Laos", c: "Asia" },
+        { code: "lv", n: "Latvia", c: "Europe" },
+        { code: "lb", n: "Lebanon", c: "Asia" },
+        { code: "ls", n: "Lesotho", c: "Africa" },
+        { code: "lr", n: "Liberia", c: "Africa" },
+        { code: "ly", n: "Libya", c: "Africa" },
+        { code: "li", n: "Liechtenstein", c: "Europe" },
+        { code: "lt", n: "Lithuania", c: "Europe" },
+        { code: "lu", n: "Luxembourg", c: "Europe" },
+        { code: "mg", n: "Madagascar", c: "Africa" },
+        { code: "mw", n: "Malawi", c: "Africa" },
+        { code: "my", n: "Malaysia", c: "Asia" },
+        { code: "mv", n: "Maldives", c: "Asia" },
+        { code: "ml", n: "Mali", c: "Africa" },
+        { code: "mt", n: "Malta", c: "Europe" },
+        { code: "mh", n: "Marshall Islands", c: "Oceania" },
+        { code: "mr", n: "Mauritania", c: "Africa" },
+        { code: "mu", n: "Mauritius", c: "Africa" },
+        { code: "mx", n: "Mexico", c: "Americas" },
+        { code: "fm", n: "Micronesia", c: "Oceania" },
+        { code: "md", n: "Moldova", c: "Europe" },
+        { code: "mc", n: "Monaco", c: "Europe" },
+        { code: "mn", n: "Mongolia", c: "Asia" },
+        { code: "me", n: "Montenegro", c: "Europe" },
+        { code: "ma", n: "Morocco", c: "Africa" },
+        { code: "mz", n: "Mozambique", c: "Africa" },
+        { code: "mm", n: "Myanmar", c: "Asia" },
+        { code: "na", n: "Namibia", c: "Africa" },
+        { code: "nr", n: "Nauru", c: "Oceania" },
+        { code: "np", n: "Nepal", c: "Asia" },
+        { code: "nl", n: "Netherlands", c: "Europe" },
+        { code: "nz", n: "New Zealand", c: "Oceania" },
+        { code: "ni", n: "Nicaragua", c: "Americas" },
+        { code: "ne", n: "Niger", c: "Africa" },
+        { code: "ng", n: "Nigeria", c: "Africa" },
+        { code: "mk", n: "North Macedonia", c: "Europe" },
+        { code: "no", n: "Norway", c: "Europe" },
+        { code: "om", n: "Oman", c: "Asia" },
+        { code: "pk", n: "Pakistan", c: "Asia" },
+        { code: "pw", n: "Palau", c: "Oceania" },
+        { code: "pa", n: "Panama", c: "Americas" },
+        { code: "pg", n: "Papua New Guinea", c: "Oceania" },
+        { code: "py", n: "Paraguay", c: "Americas" },
+        { code: "pe", n: "Peru", c: "Americas" },
+        { code: "ph", n: "Philippines", c: "Asia" },
+        { code: "pl", n: "Poland", c: "Europe" },
+        { code: "pt", n: "Portugal", c: "Europe" },
+        { code: "qa", n: "Qatar", c: "Asia" },
+        { code: "ro", n: "Romania", c: "Europe" },
+        { code: "ru", n: "Russia", c: "Europe" },
+        { code: "rw", n: "Rwanda", c: "Africa" },
+        { code: "kn", n: "Saint Kitts and Nevis", c: "Americas" },
+        { code: "lc", n: "Saint Lucia", c: "Americas" },
+        { code: "vc", n: "Saint Vincent", c: "Americas" },
+        { code: "ws", n: "Samoa", c: "Oceania" },
+        { code: "sm", n: "San Marino", c: "Europe" },
+        { code: "st", n: "Sao Tome and Principe", c: "Africa" },
+        { code: "sa", n: "Saudi Arabia", c: "Asia" },
+        { code: "sn", n: "Senegal", c: "Africa" },
+        { code: "rs", n: "Serbia", c: "Europe" },
+        { code: "sc", n: "Seychelles", c: "Africa" },
+        { code: "sl", n: "Sierra Leone", c: "Africa" },
+        { code: "sg", n: "Singapore", c: "Asia" },
+        { code: "sk", n: "Slovakia", c: "Europe" },
+        { code: "si", n: "Slovenia", c: "Europe" },
+        { code: "sb", n: "Solomon Islands", c: "Oceania" },
+        { code: "so", n: "Somalia", c: "Africa" },
+        { code: "za", n: "South Africa", c: "Africa" },
+        { code: "ss", n: "South Sudan", c: "Africa" },
+        { code: "es", n: "Spain", c: "Europe" },
+        { code: "lk", n: "Sri Lanka", c: "Asia" },
+        { code: "sd", n: "Sudan", c: "Africa" },
+        { code: "sr", n: "Suriname", c: "Americas" },
+        { code: "se", n: "Sweden", c: "Europe" },
+        { code: "ch", n: "Switzerland", c: "Europe" },
+        { code: "sy", n: "Syria", c: "Asia" },
+        { code: "tw", n: "Taiwan", c: "Asia" },
+        { code: "tj", n: "Tajikistan", c: "Asia" },
+        { code: "tz", n: "Tanzania", c: "Africa" },
+        { code: "th", n: "Thailand", c: "Asia" },
+        { code: "tl", n: "Timor-Leste", c: "Asia" },
+        { code: "tg", n: "Togo", c: "Africa" },
+        { code: "to", n: "Tonga", c: "Oceania" },
+        { code: "tt", n: "Trinidad and Tobago", c: "Americas" },
+        { code: "tn", n: "Tunisia", c: "Africa" },
+        { code: "tr", n: "Turkey", c: "Asia" },
+        { code: "tm", n: "Turkmenistan", c: "Asia" },
+        { code: "tv", n: "Tuvalu", c: "Oceania" },
+        { code: "ug", n: "Uganda", c: "Africa" },
+        { code: "ua", n: "Ukraine", c: "Europe" },
+        { code: "ae", n: "United Arab Emirates", c: "Asia" },
+        { code: "gb", n: "United Kingdom", c: "Europe" },
+        { code: "us", n: "United States", c: "Americas" },
+        { code: "uy", n: "Uruguay", c: "Americas" },
+        { code: "uz", n: "Uzbekistan", c: "Asia" },
+        { code: "vu", n: "Vanuatu", c: "Oceania" },
+        { code: "ve", n: "Venezuela", c: "Americas" },
+        { code: "vn", n: "Vietnam", c: "Asia" },
+        { code: "ye", n: "Yemen", c: "Asia" },
+        { code: "zm", n: "Zambia", c: "Africa" },
+        { code: "zw", n: "Zimbabwe", c: "Africa" },
+      ];
+      function flagUrl(e) {
+        return "https://flagcdn.com/w40/" + e + ".png";
+      }
+      function onHeroSearch() {
+        const e = document.getElementById("heroDest").value.trim().toLowerCase(),
+          c = document.getElementById("heroDropdown");
+        if (!e) {
+          (c.classList.remove("open"), (c.innerHTML = ""));
+          return;
+        }
+        const n = COUNTRIES.filter((a) => a.n.toLowerCase().includes(e)).slice(0, 8);
+        (n.length === 0
+          ? (c.innerHTML = '<div class="dd-empty">No country found matching "' + e + '"</div>')
+          : (c.innerHTML = n
+              .map(
+                (a) =>
+                  `<div class="dd-item" onclick="pickCountry('` +
+                  a.n.replace(/'/g, "\\'") +
+                  "','" +
+                  a.code +
+                  `')"><img class="dd-flag" src="` +
+                  flagUrl(a.code) +
+                  '" alt="' +
+                  a.n +
+                  '"><span class="dd-name">' +
+                  a.n +
+                  '</span><span class="dd-cont">' +
+                  a.c +
+                  "</span></div>",
+              )
+              .join("")),
+          c.classList.add("open"));
+      }
+      document.addEventListener("click", function (e) {
+        const c = document.querySelector(".search-input-wrap");
+        c &&
+          !c.contains(e.target) &&
+          document.getElementById("heroDropdown").classList.remove("open");
+      });
+      function pickCountry(e, c) {
+        ((document.getElementById("heroDest").value = e),
+          document.getElementById("heroDropdown").classList.remove("open"),
+          (document.getElementById("selFlag").src = flagUrl(c)),
+          (document.getElementById("selName").textContent = e),
+          (document.getElementById("cSelected").style.display = "flex"),
+          scrollTo2("destinations"));
+      }
+      function clearSel() {
+        document.getElementById("cSelected").style.display = "none";
+      }
+      function heroSearchGo() {
+        const e = document.getElementById("heroDest").value.trim();
+        scrollTo2(e ? "destinations" : "book");
+      }
+      const openGuides = {};
+      function toggleGuide(e, c) {
+        openGuides[e] = !openGuides[e];
+        const n = document.getElementById("g" + e);
+        ((n.style.display = openGuides[e] ? "block" : "none"),
+          document.getElementById("g" + e + "c").classList.toggle("open", openGuides[e]));
+      }
+      const dates = [];
+      let dd2 = new Date();
+      for (dd2.setDate(dd2.getDate() + 1); dates.length < 14;)
+        (dd2.getDay() !== 0 && dd2.getDay() !== 6 && dates.push(new Date(dd2)),
+          dd2.setDate(dd2.getDate() + 1));
+      let selDate = dates[0],
+        isCustomDateSelected = !1,
+        selTime = "9:00 AM";
+      const dgEl = document.getElementById("datesGrid");
+      dgEl.innerHTML = dates
+        .slice(0, 7)
+        .map((e, c) => {
+          const n = e.toLocaleDateString("en-GB", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+          });
+          return (
+            '<button class="date-btn' +
+            (c === 0 ? " on" : "") +
+            `" onclick="selectDate(this,'` +
+            e.toISOString() +
+            `')">` +
+            n +
+            "</button>"
+          );
+        })
+        .join("");
+      function selectDate(e, c) {
+        ((selDate = new Date(c)),
+          (isCustomDateSelected = !1),
+          (document.getElementById("customDatePicker").value = ""),
+          document.querySelectorAll(".date-btn").forEach((n) => n.classList.remove("on")),
+          e.classList.add("on"));
+      }
+      function handleCustomDateChange(e) {
+        e.value &&
+          ((selDate = new Date(e.value)),
+          (isCustomDateSelected = !0),
+          document.querySelectorAll(".date-btn").forEach((c) => c.classList.remove("on")));
+      }
+      function selectTime(e, c) {
+        ((selTime = c),
+          document.querySelectorAll(".slot-btn").forEach((n) => n.classList.remove("on")),
+          e.classList.add("on"));
+      }
+      function confirmBooking() {
+        const e = document.getElementById("bname").value.trim(),
+          c = document.getElementById("bcontact").value.trim(),
+          n = document.getElementById("btopic").value,
+          a = document.getElementById("bError"),
+          i = document.getElementById("submitBtn");
+        if (!e || !c) {
+          ((a.textContent =
+            "Please provide both your name and contact details so we can reach you."),
+            (a.style.display = "block"),
+            scrollTo2("bError"));
+          return;
+        }
+        if (isCustomDateSelected && isNaN(selDate.getTime())) {
+          ((a.textContent = "Please pick a valid date from the custom date menu."),
+            (a.style.display = "block"),
+            scrollTo2("bError"));
+          return;
+        }
+        a.style.display = "none";
+        const o =
+            "SSG-" +
+            selDate.getDate() +
+            selDate.toLocaleDateString("en-GB", { month: "short" }).toUpperCase() +
+            "-" +
+            Math.random().toString(36).slice(2, 6).toUpperCase(),
+          t = selDate.toLocaleDateString("en-GB", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+          });
+        ((i.disabled = !0),
+          (i.innerHTML =
+            "Booking in progress... <span style='display:inline-block; margin-left:6px; animation: spin 1s linear infinite;'>\u2744\uFE0F</span>"),
+          GOOGLE_SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL" && GOOGLE_SCRIPT_URL !== ""
+            ? fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name: e,
+                  contact: c,
+                  topic: n,
+                  date: t,
+                  time: selTime,
+                  reference: o,
+                }),
+              })
+                .then(() => {
+                  showBookingConfirmation(e, c, n, t, o);
+                })
+                .catch((r) => {
+                  (console.error("Sheet submission error:", r),
+                    showBookingConfirmation(e, c, n, t, o));
+                })
+            : showBookingConfirmation(e, c, n, t, o));
+      }
+      function showBookingConfirmation(e, c, n, a, i) {
+        const o = document.getElementById("submitBtn");
+        ((document.getElementById("bform").style.display = "none"),
+          (document.getElementById("bconfirm").style.display = "block"),
+          (document.getElementById("bdetails").innerHTML = [
+            ["NAME", e],
+            ["TOPIC", n],
+            ["DATE", a],
+            ["TIME", selTime],
+          ]
+            .map(function (d) {
+              return (
+                '<div><div style="font-size:9.5px;letter-spacing:.1em;color:var(--slate);font-weight:600;margin-bottom:3px">' +
+                d[0] +
+                '</div><div style="font-weight:500;font-size:14px">' +
+                d[1] +
+                "</div></div>"
+              );
+            })
+            .join("")),
+          (document.getElementById("bref").textContent = i));
+        const t = encodeURIComponent(
+          `Hello Snowy Spring Global Travels!
+
+I'd like to book a consultation.
+
+Name: ` +
+            e +
+            `
+Contact: ` +
+            c +
+            `
+Topic: ` +
+            n +
+            `
+Date: ` +
+            a +
+            `
+Time: ` +
+            selTime +
+            `
+Ref: ` +
+            i,
+        );
+        ((document.getElementById("walink").href = "https://wa.me/2348050922468?text=" + t),
+          (o.disabled = !1),
+          (o.innerHTML = "Confirm slot \u2192"));
+      }
+      function resetBooking() {
+        ((document.getElementById("bform").style.display = "block"),
+          (document.getElementById("bconfirm").style.display = "none"),
+          (document.getElementById("bname").value = ""),
+          (document.getElementById("bcontact").value = ""),
+          (document.getElementById("customDatePicker").value = ""));
+        const e = document.querySelector(".date-btn");
+        e && e.click();
+      }
+    </script>
+    <style>
+      @keyframes spin {
+        0% {
+          transform: rotate(0);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </body>
+</html>
